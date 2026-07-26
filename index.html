@@ -1,0 +1,2583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>CCMS Locker Practice</title>
+  <style>
+    :root {
+      --black: #0a0b0d;
+      --black-soft: #15181c;
+      --gold: #f5b800;
+      --gold-bright: #ffd75a;
+      --white: #f7f7f4;
+      --gray-050: #eef0f1;
+      --gray-100: #d9dde0;
+      --gray-300: #aeb5ba;
+      --gray-500: #747c82;
+      --gray-700: #3b4146;
+      --gray-900: #171a1d;
+      --success: #62d38b;
+      --info: #78c7ff;
+      --danger-soft: #ffcf8a;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .38);
+      --radius: 18px;
+      --fast: 160ms;
+      --normal: 320ms;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--black);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(245, 184, 0, .13), transparent 38rem),
+        linear-gradient(145deg, #171a1e 0%, #08090b 72%);
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button,
+    [tabindex] {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 14px clamp(16px, 3vw, 42px);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(8, 9, 11, .84);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .22);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+      line-height: 1.05;
+      letter-spacing: .01em;
+    }
+
+    .brand h1 span {
+      color: var(--gold);
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      color: var(--gray-300);
+      font-size: clamp(.82rem, 1.3vw, 1rem);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .button {
+      min-height: 42px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 11px;
+      padding: 9px 14px;
+      color: var(--white);
+      background: linear-gradient(#2d3237, #1d2125);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .18);
+      cursor: pointer;
+      transition:
+        transform var(--fast) ease,
+        border-color var(--fast) ease,
+        background var(--fast) ease;
+    }
+
+    .button:hover {
+      border-color: rgba(245, 184, 0, .7);
+      transform: translateY(-1px);
+    }
+
+    .button:active {
+      transform: translateY(1px);
+    }
+
+    .button.primary {
+      color: #111;
+      border-color: #ffda62;
+      background: linear-gradient(180deg, #ffd65b, var(--gold));
+      font-weight: 800;
+    }
+
+    .button.needs-restart {
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 0 0 3px rgba(245, 184, 0, .2),
+        0 5px 16px rgba(245, 184, 0, .25);
+    }
+
+    .button.ghost {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .button.compact {
+      min-height: 38px;
+      padding: 7px 11px;
+      font-size: .88rem;
+    }
+
+    .button[aria-pressed="true"] {
+      color: #111;
+      border-color: var(--gold-bright);
+      background: var(--gold);
+      font-weight: 800;
+    }
+
+    .workspace {
+      width: min(1420px, 100%);
+      margin: 0 auto;
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) minmax(390px, 520px) minmax(240px, 310px);
+      justify-content: center;
+      align-items: start;
+      gap: clamp(14px, 2vw, 28px);
+      padding: clamp(14px, 2vw, 28px);
+    }
+
+    .panel {
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(0, 0, 0, .2);
+    }
+
+    .panel-heading h2,
+    .panel-heading h3 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: .02em;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--gold-bright);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .coach-panel {
+      position: sticky;
+      top: 14px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      padding: 12px;
+    }
+
+    .mode-button {
+      min-height: 45px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 11px;
+      color: var(--gray-100);
+      background: rgba(255, 255, 255, .045);
+      cursor: pointer;
+    }
+
+    .mode-button.active {
+      color: #111;
+      border-color: var(--gold-bright);
+      background: var(--gold);
+      font-weight: 900;
+      box-shadow: 0 5px 16px rgba(245, 184, 0, .22);
+    }
+
+    .combination-card {
+      margin: 0 12px 12px;
+      padding: 12px;
+      border: 1px solid rgba(245, 184, 0, .35);
+      border-radius: 13px;
+      text-align: center;
+      background: rgba(245, 184, 0, .08);
+    }
+
+    .combination-card .label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gray-300);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .combination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 900;
+      letter-spacing: .03em;
+    }
+
+    .combo-number {
+      min-width: 2.1ch;
+      padding: 2px 5px;
+      border-radius: 8px;
+      transition: color var(--fast), background var(--fast), transform var(--fast);
+    }
+
+    .combo-number.target {
+      color: #111;
+      background: var(--gold);
+      transform: scale(1.08);
+    }
+
+    .combo-dash {
+      color: var(--gray-500);
+    }
+
+    .combination-tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .combination-tools .button {
+      min-height: 38px;
+      padding: 7px 9px;
+      font-size: .76rem;
+    }
+
+    .combination-tools .button:disabled {
+      opacity: .48;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .instruction-card {
+      min-height: 154px;
+      margin: 0 12px 12px;
+      padding: 15px;
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .step-kicker {
+      margin: 0 0 8px;
+      color: var(--gold-bright);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .instruction-text {
+      margin: 0;
+      font-size: clamp(1rem, 1.5vw, 1.13rem);
+      font-weight: 750;
+      line-height: 1.42;
+    }
+
+    .feedback {
+      min-height: 43px;
+      margin: 0 12px 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(120, 199, 255, .25);
+      border-radius: 10px;
+      color: #dbefff;
+      background: rgba(120, 199, 255, .08);
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    .feedback.success {
+      color: #dffff0;
+      border-color: rgba(98, 211, 139, .42);
+      background: rgba(98, 211, 139, .1);
+    }
+
+    .feedback.caution {
+      color: #fff1d9;
+      border-color: rgba(255, 207, 138, .42);
+      background: rgba(255, 207, 138, .1);
+    }
+
+    .progress-wrap {
+      padding: 2px 12px 14px;
+    }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .progress li {
+      position: relative;
+      min-width: 0;
+      padding-top: 22px;
+      color: var(--gray-500);
+      font-size: .66rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .progress li::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 50%;
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--gray-500);
+      border-radius: 50%;
+      background: var(--gray-900);
+      transform: translateX(-50%);
+    }
+
+    .progress li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 58%;
+      width: 84%;
+      height: 3px;
+      background: var(--gray-700);
+    }
+
+    .progress li.complete,
+    .progress li.current {
+      color: var(--white);
+    }
+
+    .progress li.complete::before {
+      border-color: var(--gold);
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 184, 0, .13);
+    }
+
+    .progress li.complete:not(:last-child)::after {
+      background: var(--gold);
+    }
+
+    .progress li.current::before {
+      border-color: var(--gold-bright);
+      background: var(--black);
+      box-shadow: 0 0 0 4px rgba(245, 184, 0, .18);
+    }
+
+    .coach-actions {
+      display: flex;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
+
+    .coach-actions .button {
+      flex: 1;
+    }
+
+    .locker-stage {
+      display: flex;
+      justify-content: center;
+      min-width: 0;
+      perspective: 1500px;
+    }
+
+    .locker-frame {
+      position: relative;
+      width: min(100%, 475px);
+      aspect-ratio: 475 / 620;
+      border: 8px solid #262b2f;
+      border-radius: 10px 10px 6px 6px;
+      background: #070809;
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, .48),
+        inset 0 0 0 2px #555d62,
+        0 0 0 1px rgba(255, 255, 255, .15);
+      overflow: visible;
+      transform-style: preserve-3d;
+    }
+
+    .locker-interior {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 2px;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .24), transparent 9%, transparent 91%, rgba(0, 0, 0, .24)),
+        linear-gradient(#42484d, #24282c);
+    }
+
+    .locker-interior::before {
+      content: "";
+      position: absolute;
+      top: 17%;
+      left: 8%;
+      right: 8%;
+      height: 10px;
+      border: 1px solid #7b8388;
+      background: #30353a;
+      box-shadow: 0 7px 10px rgba(0, 0, 0, .35);
+    }
+
+    .shelf-items {
+      position: absolute;
+      top: 8%;
+      left: 13%;
+      right: 13%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 55px;
+    }
+
+    .book {
+      width: 28px;
+      height: 52px;
+      border-radius: 3px 3px 0 0;
+      background: var(--gold);
+      box-shadow: inset -5px 0 rgba(0, 0, 0, .18);
+    }
+
+    .book:nth-child(2) {
+      height: 44px;
+      background: #e7eaec;
+    }
+
+    .book:nth-child(3) {
+      height: 49px;
+      background: #151719;
+      border: 1px solid #899096;
+    }
+
+    .success-content {
+      position: absolute;
+      inset: 26% 8% auto;
+      z-index: 2;
+      padding: clamp(14px, 3vw, 24px);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 18px;
+      text-align: center;
+      background: rgba(8, 10, 11, .84);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, .35);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .5s .35s ease, transform .5s .35s ease;
+      pointer-events: none;
+    }
+
+    .locker-frame.open .success-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .success-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      color: #111;
+      background: var(--gold);
+      font-size: 1.55rem;
+      font-weight: 1000;
+      box-shadow: 0 0 0 7px rgba(245, 184, 0, .13);
+    }
+
+    .success-content h2 {
+      margin: 0;
+      color: var(--gold-bright);
+      font-size: clamp(1.55rem, 4vw, 2.35rem);
+    }
+
+    .success-content p {
+      margin: 8px 0 14px;
+      color: var(--gray-100);
+      line-height: 1.4;
+    }
+
+    .success-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .locker-door {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      border: 1px solid #c5cacf;
+      border-radius: 2px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .19), transparent 9%, transparent 90%, rgba(0, 0, 0, .22)),
+        repeating-linear-gradient(100deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 6px),
+        linear-gradient(145deg, #a5adb2, #6c747a 52%, #8b9398);
+      box-shadow:
+        inset 0 0 0 3px rgba(255, 255, 255, .1),
+        inset 0 0 26px rgba(0, 0, 0, .28);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.15s cubic-bezier(.2, .78, .25, 1);
+      backface-visibility: hidden;
+    }
+
+    .locker-frame.open .locker-door {
+      transform: rotateY(-107deg);
+    }
+
+    .door-highlight {
+      position: absolute;
+      inset: 7px auto 7px 8px;
+      width: 2px;
+      background: rgba(255, 255, 255, .38);
+    }
+
+    .vents {
+      position: absolute;
+      top: 5%;
+      left: 50%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 44%;
+      transform: translateX(-50%);
+    }
+
+    .vent {
+      height: 7px;
+      border-radius: 5px;
+      background: #3c4247;
+      box-shadow:
+        inset 0 2px 2px rgba(0, 0, 0, .7),
+        0 1px rgba(255, 255, 255, .24);
+    }
+
+    .number-plate {
+      position: absolute;
+      top: 15.5%;
+      left: 50%;
+      width: 30%;
+      padding: 4px;
+      border: 3px solid #3b4145;
+      border-radius: 5px;
+      color: #151719;
+      background: linear-gradient(#f6f7f7, #bfc5c9);
+      box-shadow: 0 4px 9px rgba(0, 0, 0, .3), inset 0 0 0 1px #fff;
+      font-size: clamp(.72rem, 2.4vw, 1.05rem);
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-align: center;
+      transform: translateX(-50%);
+    }
+
+    .lock-housing {
+      position: absolute;
+      top: 23%;
+      left: 50%;
+      width: 68%;
+      aspect-ratio: 1 / 1;
+      border: 2px solid #34393d;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 37% 30%, rgba(255, 255, 255, .85), transparent 7%),
+        radial-gradient(circle, #f2f3f3 0%, #c4c9cc 52%, #666e73 72%, #2a2e31 74%, #aeb4b8 78%, #555b60 100%);
+      box-shadow:
+        0 13px 22px rgba(0, 0, 0, .4),
+        inset 0 0 0 3px rgba(255, 255, 255, .28);
+      transform: translateX(-50%);
+    }
+
+    .dial-pointer {
+      position: absolute;
+      z-index: 8;
+      top: -2px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-right: 11px solid transparent;
+      border-left: 11px solid transparent;
+      border-top: 23px solid var(--gold);
+      filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .45));
+      transform: translateX(-50%);
+    }
+
+    .dial {
+      position: absolute;
+      inset: 6.5%;
+      overflow: hidden;
+      border: 3px solid #08090a;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 39% 31%, rgba(255, 255, 255, .11), transparent 18%),
+        radial-gradient(circle, #25292d 0 16%, #111315 17% 57%, #292d31 58% 61%, #08090a 62% 100%);
+      box-shadow:
+        inset 0 0 22px rgba(0, 0, 0, .95),
+        0 4px 7px rgba(255, 255, 255, .14);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .dial.dragging {
+      cursor: grabbing;
+    }
+
+    .dial.pulse {
+      box-shadow:
+        inset 0 0 22px rgba(0, 0, 0, .95),
+        0 0 0 4px rgba(245, 184, 0, .24),
+        0 4px 7px rgba(255, 255, 255, .14);
+    }
+
+    .dial svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    .dial-number {
+      fill: #f2f3f4;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5px;
+      font-weight: 850;
+      paint-order: stroke fill;
+      stroke: rgba(8, 9, 10, .8);
+      stroke-width: .35px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      transition:
+        fill var(--fast),
+        font-size var(--fast),
+        opacity var(--fast);
+    }
+
+    .dial-tick {
+      stroke: #d8dcde;
+      stroke-width: .8;
+      stroke-linecap: round;
+    }
+
+    .dial-tick.major {
+      stroke: var(--gold);
+      stroke-width: 1.3;
+    }
+
+    .dial-tick.target-tick {
+      stroke: var(--gold-bright);
+      stroke-width: 2.1;
+      filter: drop-shadow(0 0 1.5px rgba(255, 215, 90, .75));
+    }
+
+    .dial-tick.target-arrived {
+      stroke: #ffffff;
+      stroke-width: 3;
+      filter:
+        drop-shadow(0 0 1.5px var(--gold-bright))
+        drop-shadow(0 0 3px var(--gold-bright));
+    }
+
+    .dial-center-logo {
+      pointer-events: none;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .85));
+    }
+
+    .digital-readout {
+      position: absolute;
+      z-index: 9;
+      top: 50%;
+      left: calc(100% + 5px);
+      min-width: 56px;
+      padding: 5px 6px;
+      border: 2px solid #3b4145;
+      border-radius: 8px;
+      color: var(--gold-bright);
+      background: #08090a;
+      box-shadow: inset 0 0 7px rgba(245, 184, 0, .13);
+      font-family: "Courier New", monospace;
+      font-size: clamp(.92rem, 2.4vw, 1.12rem);
+      font-weight: 900;
+      text-align: center;
+      transform: translateY(-50%);
+      transition:
+        color var(--fast),
+        border-color var(--fast),
+        background-color var(--fast),
+        box-shadow var(--fast),
+        transform var(--fast);
+    }
+
+    .digital-readout.target-arrived {
+      color: #111;
+      border-color: #ffffff;
+      background: var(--gold-bright);
+      box-shadow:
+        0 0 0 3px rgba(245, 184, 0, .24),
+        0 0 15px rgba(245, 184, 0, .78),
+        inset 0 0 5px rgba(255, 255, 255, .55);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .digital-readout.target-arrived small {
+      color: #111;
+    }
+
+    .digital-readout small {
+      display: block;
+      margin-bottom: 1px;
+      color: #aab0b4;
+      font: 700 .47rem Arial, sans-serif;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+
+    .handle-button {
+      position: absolute;
+      z-index: 9;
+      top: 75.5%;
+      left: 50%;
+      width: 28%;
+      height: 10.5%;
+      border: 2px solid #343a3e;
+      border-radius: 7px 7px 13px 13px;
+      color: #111;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .4), transparent 15%, transparent 82%, rgba(0, 0, 0, .2)),
+        linear-gradient(#f5f6f6, #8e969b);
+      box-shadow:
+        0 10px 14px rgba(0, 0, 0, .36),
+        inset 0 0 0 2px rgba(255, 255, 255, .3);
+      cursor: pointer;
+      transform: translateX(-50%);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .handle-button::before {
+      content: "";
+      position: absolute;
+      top: 11%;
+      left: 19%;
+      right: 19%;
+      height: 27%;
+      border-radius: 5px;
+      background: #31363a;
+      box-shadow: inset 0 2px 3px #090a0b;
+    }
+
+    .handle-button::after {
+      content: "PULL";
+      position: absolute;
+      right: 0;
+      bottom: 10%;
+      left: 0;
+      font-size: clamp(.58rem, 2vw, .8rem);
+      font-weight: 1000;
+      letter-spacing: .12em;
+    }
+
+    .handle-button:hover {
+      box-shadow:
+        0 12px 16px rgba(0, 0, 0, .4),
+        0 0 0 3px rgba(245, 184, 0, .24),
+        inset 0 0 0 2px rgba(255, 255, 255, .3);
+    }
+
+    .handle-button.pulled,
+    .locker-frame.open .handle-button {
+      transform: translate(-50%, 8px);
+      box-shadow: 0 3px 7px rgba(0, 0, 0, .35);
+    }
+
+    .control-panel {
+      position: absolute;
+      z-index: 10;
+      right: 3.5%;
+      bottom: 2.7%;
+      left: 3.5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .turn-button {
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, .34);
+      border-radius: 10px;
+      color: var(--white);
+      background: linear-gradient(#30363b, #15181b);
+      box-shadow: 0 5px 9px rgba(0, 0, 0, .28);
+      font-size: clamp(.73rem, 2vw, .88rem);
+      font-weight: 850;
+      line-height: 1.15;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .turn-button .arrow {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 1.15rem;
+    }
+
+    .turn-button:active,
+    .turn-button.active {
+      color: #111;
+      background: var(--gold);
+      transform: translateY(2px);
+    }
+
+    .confetti-layer {
+      position: absolute;
+      z-index: 20;
+      inset: -10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -10%;
+      width: 8px;
+      height: 15px;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confetti-fall 2.7s ease-in forwards;
+    }
+
+    .help-stack {
+      display: grid;
+      gap: 14px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .mini-panel {
+      padding: 15px;
+    }
+
+    .mini-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .direction-key {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .direction-key li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      gap: 9px;
+      padding: 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .direction-symbol {
+      color: var(--gold-bright);
+      font-size: 1.65rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .direction-key strong {
+      display: block;
+      font-size: .88rem;
+    }
+
+    .direction-key span:last-child {
+      color: var(--gray-300);
+      font-size: .76rem;
+    }
+
+    .help-copy {
+      margin: 0;
+      color: var(--gray-100);
+      font-size: .86rem;
+      line-height: 1.48;
+    }
+
+    .privacy-note {
+      display: flex;
+      gap: 9px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      color: var(--gray-300);
+      font-size: .75rem;
+      line-height: 1.35;
+    }
+
+    .footer {
+      padding: 12px 20px 16px;
+      color: var(--gray-500);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    .tutorial-overlay {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, .78);
+      backdrop-filter: blur(6px);
+    }
+
+    .tutorial-overlay[hidden] {
+      display: none;
+    }
+
+    .tutorial-card {
+      width: min(720px, 100%);
+      max-height: min(680px, calc(100vh - 32px));
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(245, 184, 0, .08), transparent 35%),
+        #181b1f;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .6);
+    }
+
+    .tutorial-header {
+      padding: clamp(20px, 4vw, 32px) clamp(20px, 4vw, 36px) 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .tutorial-header h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.15rem);
+    }
+
+    .tutorial-header p {
+      margin: 7px 0 0;
+      color: var(--gray-300);
+    }
+
+    .tutorial-steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 18px clamp(20px, 4vw, 36px);
+      margin: 0;
+      list-style: none;
+      counter-reset: tutorial;
+    }
+
+    .tutorial-steps li {
+      position: relative;
+      min-height: 80px;
+      padding: 13px 13px 13px 48px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .045);
+      line-height: 1.38;
+      counter-increment: tutorial;
+    }
+
+    .tutorial-steps li::before {
+      content: counter(tutorial);
+      position: absolute;
+      top: 14px;
+      left: 13px;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #111;
+      background: var(--gold);
+      font-weight: 1000;
+    }
+
+    .tutorial-steps strong {
+      color: var(--gold-bright);
+    }
+
+    .tutorial-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      padding: 0 clamp(20px, 4vw, 36px) clamp(20px, 4vw, 30px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift), 690px, 0) rotate(var(--spin));
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: minmax(260px, 330px) minmax(390px, 500px);
+      }
+
+      .help-stack {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr 1fr;
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px;
+      }
+
+      .coach-panel,
+      .help-stack {
+        position: static;
+      }
+
+      .locker-stage {
+        grid-row: 1;
+      }
+
+      .coach-panel {
+        grid-row: 2;
+      }
+
+      .help-stack {
+        grid-row: 3;
+        grid-template-columns: 1fr;
+      }
+
+      .locker-frame {
+        width: min(100%, 430px);
+      }
+
+      .tutorial-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .top-actions .button {
+        flex: 1 1 30%;
+        padding-inline: 8px;
+        font-size: .78rem;
+      }
+
+      .workspace {
+        padding-inline: 7px;
+      }
+
+      .locker-frame {
+        border-width: 5px;
+      }
+
+      .control-panel {
+        left: 3.5%;
+        right: 3.5%;
+        gap: 8px;
+      }
+
+      .turn-button {
+        min-height: 44px;
+        padding-inline: 4px;
+      }
+
+      .digital-readout {
+        left: calc(100% + 2px);
+        min-width: 46px;
+        padding: 4px;
+        font-size: .88rem;
+      }
+
+      .digital-readout small {
+        font-size: .4rem;
+        letter-spacing: .03em;
+      }
+
+      .tutorial-actions {
+        flex-direction: column-reverse;
+      }
+
+      .tutorial-actions .button {
+        width: 100%;
+      }
+
+      .combination-tools {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 900px) and (max-height: 790px) {
+      .topbar {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .workspace {
+        padding-top: 12px;
+        padding-bottom: 10px;
+      }
+
+      .locker-frame {
+        width: min(100%, 435px);
+      }
+
+      .instruction-card {
+        min-height: 132px;
+        padding: 12px;
+      }
+
+      .panel-heading {
+        padding-top: 11px;
+        padding-bottom: 11px;
+      }
+
+      .mode-switch {
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+
+      .footer {
+        padding-top: 7px;
+        padding-bottom: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+
+    body.reduce-motion *,
+    body.reduce-motion *::before,
+    body.reduce-motion *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="brand">
+        <h1><span>CCMS</span> Locker Practice</h1>
+        <p>Practice the steps before opening your real locker.</p>
+      </div>
+      <div class="top-actions" aria-label="Application options">
+        <button class="button compact ghost" id="tutorialButton" type="button">How It Works</button>
+        <button class="button compact ghost" id="muteButton" type="button" aria-pressed="false" aria-label="Mute sound effects">Sound: On</button>
+        <button class="button compact ghost" id="motionButton" type="button" aria-pressed="false">Reduce Motion</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel coach-panel" aria-labelledby="coachTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Practice Coach</p>
+            <h2 id="coachTitle">Guided Practice</h2>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Practice mode">
+          <button class="mode-button active" id="guidedModeButton" type="button" aria-pressed="true">Guided</button>
+          <button class="mode-button" id="independentModeButton" type="button" aria-pressed="false">Independent</button>
+        </div>
+
+        <div class="combination-card" aria-label="Practice combination">
+          <span class="label">Practice Combination</span>
+          <div class="combination" id="combinationDisplay">
+            <span class="combo-number" data-combo-index="0">24</span>
+            <span class="combo-dash">–</span>
+            <span class="combo-number" data-combo-index="1">12</span>
+            <span class="combo-dash">–</span>
+            <span class="combo-number" data-combo-index="2">36</span>
+          </div>
+          <div class="combination-tools" aria-label="Combination options">
+            <button class="button primary" id="randomCodeButton" type="button">New Random Code</button>
+            <button class="button ghost" id="defaultCodeButton" type="button" disabled>Default Code</button>
+          </div>
+        </div>
+
+        <div class="instruction-card" aria-live="polite" aria-atomic="true">
+          <p class="step-kicker" id="stepKicker">Step 1 • Clear the lock</p>
+          <p class="instruction-text" id="instructionText">
+            Start on 0. Turn RIGHT / CLOCKWISE ↻ three full rotations, then stop on 0 again.
+          </p>
+        </div>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite">
+          Drag the dial, use the turn buttons, or use your keyboard arrow keys.
+        </div>
+
+        <div class="progress-wrap">
+          <ol class="progress" id="progressTracker" aria-label="Locker opening progress">
+            <li class="current" data-progress="0">Clear</li>
+            <li data-progress="1">First<br>Number</li>
+            <li data-progress="2">Second<br>Number</li>
+            <li data-progress="3">Third<br>Number</li>
+            <li data-progress="4">Open</li>
+          </ol>
+        </div>
+
+        <div class="coach-actions">
+          <button class="button primary" id="startOverButton" type="button">Start Over</button>
+        </div>
+      </section>
+
+      <section class="locker-stage" aria-label="Interactive combination locker">
+        <div class="locker-frame" id="lockerFrame">
+          <div class="locker-interior" aria-hidden="true">
+            <div class="shelf-items">
+              <span class="book"></span>
+              <span class="book"></span>
+              <span class="book"></span>
+            </div>
+            <div class="success-content" id="successContent">
+              <div class="success-icon">✓</div>
+              <h2>Locker Ready!</h2>
+              <p id="successMessage">You successfully opened the locker using 24–12–36.</p>
+              <div class="success-actions">
+                <button class="button primary" id="practiceAgainButton" type="button">Practice Again</button>
+                <button class="button" id="tryIndependentButton" type="button">Try Independent Mode</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="locker-door" id="lockerDoor">
+            <span class="door-highlight"></span>
+
+            <div class="vents" aria-hidden="true">
+              <span class="vent"></span><span class="vent"></span><span class="vent"></span><span class="vent"></span>
+              <span class="vent"></span><span class="vent"></span><span class="vent"></span><span class="vent"></span>
+              <span class="vent"></span><span class="vent"></span><span class="vent"></span><span class="vent"></span>
+            </div>
+
+            <div class="number-plate">CCMS • 824</div>
+
+            <div class="lock-housing">
+              <div class="dial-pointer" aria-hidden="true"></div>
+              <div
+                class="dial"
+                id="dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Combination locker dial"
+                aria-valuemin="0"
+                aria-valuemax="39"
+                aria-valuenow="0"
+                aria-valuetext="Dial number 0"
+              >
+                <svg id="dialSvg" viewBox="0 0 100 100" aria-hidden="true">
+                  <g id="dialFaceGroup"></g>
+                </svg>
+              </div>
+              <div class="digital-readout" aria-hidden="true">
+                <small>CURRENT</small>
+                <span id="currentNumber">00</span>
+              </div>
+            </div>
+
+            <button class="handle-button" id="handleButton" type="button" aria-label="Pull the locker handle"></button>
+
+            <div class="control-panel" aria-label="Dial controls">
+              <button class="turn-button" id="leftButton" type="button" aria-label="Turn dial left, counterclockwise">
+                <span class="arrow">↺</span>
+                Turn LEFT
+              </button>
+              <button class="turn-button" id="rightButton" type="button" aria-label="Turn dial right, clockwise">
+                <span class="arrow">↻</span>
+                Turn RIGHT
+              </button>
+            </div>
+          </div>
+
+          <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside class="help-stack" aria-label="Locker help">
+        <section class="panel mini-panel">
+          <h3>Direction Check</h3>
+          <ul class="direction-key">
+            <li>
+              <span class="direction-symbol">↻</span>
+              <span><strong>RIGHT / CLOCKWISE</strong><span>Like turning a jar lid closed.</span></span>
+            </li>
+            <li>
+              <span class="direction-symbol">↺</span>
+              <span><strong>LEFT / COUNTERCLOCKWISE</strong><span>The opposite direction.</span></span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel mini-panel">
+          <h3>Real Locker Reminder</h3>
+          <p class="help-copy">
+            Your real locker combination may be different, but the opening process is the same:
+            start on 0 and turn right three full rotations, stopping on 0 again. Turn right to the first
+            number. Turn left past the second number the first time it reaches the pointer, then stop on
+            that second number when it reaches the pointer the second time. Finally, turn right to the
+            third number and pull the handle.
+          </p>
+          <div class="privacy-note">
+            <span aria-hidden="true">◆</span>
+            <span>No login, cookies, analytics, saved student data, or internet connection is used.</span>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">Camp Creek Middle School • Locker Practice Tool</footer>
+  </div>
+
+  <div class="tutorial-overlay" id="tutorialOverlay" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="tutorial-card">
+      <div class="tutorial-header">
+        <p class="eyebrow">Quick Tutorial</p>
+        <h2 id="tutorialTitle">How to open a combination locker</h2>
+        <p>Every turn matters. Follow the direction arrows and stop carefully on each number.</p>
+      </div>
+      <ol class="tutorial-steps">
+        <li><strong>RIGHT ↻</strong> means clockwise.</li>
+        <li><strong>LEFT ↺</strong> means counterclockwise.</li>
+        <li>Turn the dial to <strong>0</strong>. Then turn <strong>RIGHT ↻ three full rotations</strong>
+          to clear the lock, and stop on <strong>0</strong> again after the third rotation.</li>
+        <li>Now begin the combination. Turn <strong>RIGHT ↻</strong> and stop when the first number,
+          <strong data-combo-index="0">24</strong>, reaches the pointer.</li>
+        <li>Change direction and turn <strong>LEFT ↺</strong>. When the second number,
+          <strong data-combo-index="1">12</strong>, reaches the pointer the <strong>first time</strong>,
+          pass it without stopping. Keep turning left all the way around, then stop on
+          <strong data-combo-index="1">12</strong> when it reaches the pointer the <strong>second time</strong>.</li>
+        <li>Change direction and turn <strong>RIGHT ↻ directly</strong> to the third number,
+          <strong data-combo-index="2">36</strong>. Stop there without making another full rotation.</li>
+        <li>After all three numbers have been entered in that exact order, pull the handle. The locker
+          should open.</li>
+      </ol>
+      <div class="tutorial-actions">
+        <button class="button ghost" id="skipTutorialButton" type="button">Skip Tutorial</button>
+        <button class="button primary" id="startGuidedButton" type="button">Start Guided Practice</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-only" id="announcer" aria-live="assertive" aria-atomic="true"></div>
+
+  <script>
+    "use strict";
+
+    /*
+      ============================================================
+      ADMINISTRATOR SETTINGS
+      Change the three numbers below to use a different practice
+      combination. Each number must be from 0 through 39.
+      ============================================================
+    */
+    const LOCKER_CONFIG = {
+      combination: [24, 12, 36],
+      minimumClearRotations: 3,
+      lockerNumber: "824"
+    };
+    const DEFAULT_COMBINATION = Object.freeze([...LOCKER_CONFIG.combination]);
+
+    /*
+      DIAL MODEL
+      A traditional dial has 40 positions. Turning the physical dial
+      RIGHT/CLOCKWISE makes the number under the fixed pointer count
+      downward; turning LEFT/COUNTERCLOCKWISE counts upward.
+    */
+    const TOTAL_NUMBERS = 40;
+    const DEGREES_PER_NUMBER = 360 / TOTAL_NUMBERS;
+
+    const state = {
+      mode: "guided",
+      phase: "first", // first, second, third, ready, opened
+      cleared: false,
+      clearConfirmed: false,
+      currentNumber: 0,
+      stepPosition: 0,
+      visualAngle: 0,
+      firstRightSteps: 0,
+      secondLeftSteps: 0,
+      thirdRightSteps: 0,
+      secondNumberPasses: 0,
+      sawThirdTarget: false,
+      interactionDirection: null,
+      interactionMoved: false,
+      errorResetPending: false,
+      opened: false,
+      muted: false,
+      reduceMotion: false,
+      drag: {
+        active: false,
+        pointerId: null,
+        lastAngle: 0
+      },
+      hold: {
+        timeout: null,
+        interval: null,
+        button: null
+      }
+    };
+
+    const elements = {
+      appShell: document.getElementById("appShell"),
+      coachTitle: document.getElementById("coachTitle"),
+      guidedModeButton: document.getElementById("guidedModeButton"),
+      independentModeButton: document.getElementById("independentModeButton"),
+      comboNumbers: Array.from(document.querySelectorAll(".combo-number")),
+      inlineComboNumbers: Array.from(document.querySelectorAll("[data-combo-index]")),
+      combinationDisplay: document.getElementById("combinationDisplay"),
+      randomCodeButton: document.getElementById("randomCodeButton"),
+      defaultCodeButton: document.getElementById("defaultCodeButton"),
+      stepKicker: document.getElementById("stepKicker"),
+      instructionText: document.getElementById("instructionText"),
+      feedback: document.getElementById("feedback"),
+      progressItems: Array.from(document.querySelectorAll("[data-progress]")),
+      startOverButton: document.getElementById("startOverButton"),
+      lockerFrame: document.getElementById("lockerFrame"),
+      dial: document.getElementById("dial"),
+      dialSvg: document.getElementById("dialSvg"),
+      dialFaceGroup: document.getElementById("dialFaceGroup"),
+      currentNumber: document.getElementById("currentNumber"),
+      handleButton: document.getElementById("handleButton"),
+      leftButton: document.getElementById("leftButton"),
+      rightButton: document.getElementById("rightButton"),
+      confettiLayer: document.getElementById("confettiLayer"),
+      practiceAgainButton: document.getElementById("practiceAgainButton"),
+      tryIndependentButton: document.getElementById("tryIndependentButton"),
+      successMessage: document.getElementById("successMessage"),
+      tutorialOverlay: document.getElementById("tutorialOverlay"),
+      tutorialButton: document.getElementById("tutorialButton"),
+      startGuidedButton: document.getElementById("startGuidedButton"),
+      skipTutorialButton: document.getElementById("skipTutorialButton"),
+      muteButton: document.getElementById("muteButton"),
+      motionButton: document.getElementById("motionButton"),
+      announcer: document.getElementById("announcer"),
+      numberPlate: document.querySelector(".number-plate")
+    };
+
+    let audioContext = null;
+    let pulseTimer = null;
+    let tutorialPreviousFocus = null;
+
+    function mod(value, divisor) {
+      return ((value % divisor) + divisor) % divisor;
+    }
+
+    function formatNumber(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function buildDialFace() {
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const fragment = document.createDocumentFragment();
+
+      for (let number = 0; number < TOTAL_NUMBERS; number += 1) {
+        const angle = number * DEGREES_PER_NUMBER;
+        const radians = (angle - 90) * Math.PI / 180;
+        const isMajor = number % 5 === 0;
+
+        const tick = document.createElementNS(svgNamespace, "line");
+        const outerRadius = 47;
+        const innerRadius = isMajor ? 42.2 : 44.2;
+        tick.setAttribute("x1", String(50 + innerRadius * Math.cos(radians)));
+        tick.setAttribute("y1", String(50 + innerRadius * Math.sin(radians)));
+        tick.setAttribute("x2", String(50 + outerRadius * Math.cos(radians)));
+        tick.setAttribute("y2", String(50 + outerRadius * Math.sin(radians)));
+        tick.setAttribute("class", isMajor ? "dial-tick major" : "dial-tick");
+        tick.setAttribute("data-dial-number", String(number));
+        fragment.appendChild(tick);
+
+        // Authentic locker dials print only every fifth number. Guided
+        // Practice identifies exact in-between targets with the tick mark,
+        // avoiding an extra numeral that could overlap the printed labels.
+        if (isMajor) {
+          const labelRadius = 36.8;
+          const label = document.createElementNS(svgNamespace, "text");
+          label.setAttribute("x", String(50 + labelRadius * Math.cos(radians)));
+          label.setAttribute("y", String(50 + labelRadius * Math.sin(radians)));
+          label.setAttribute("class", "dial-number");
+          label.setAttribute("data-dial-number", String(number));
+          label.setAttribute(
+            "transform",
+            "rotate(" + angle + " " +
+            (50 + labelRadius * Math.cos(radians)) + " " +
+            (50 + labelRadius * Math.sin(radians)) + ")"
+          );
+          label.textContent = String(number);
+          fragment.appendChild(label);
+        }
+      }
+
+      // The school logo is embedded as a data URI so this remains a
+      // completely self-contained, offline HTML file.
+      const centerLogo = document.createElementNS(svgNamespace, "image");
+      centerLogo.setAttribute("x", "34");
+      centerLogo.setAttribute("y", "34");
+      centerLogo.setAttribute("width", "32");
+      centerLogo.setAttribute("height", "32");
+      centerLogo.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      centerLogo.setAttribute("class", "dial-center-logo");
+      centerLogo.setAttribute("href", "data:image/png;base64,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");
+      fragment.appendChild(centerLogo);
+
+      elements.dialFaceGroup.replaceChildren(fragment);
+    }
+
+    function updateConfigText() {
+      const [first, second, third] = LOCKER_CONFIG.combination;
+      elements.comboNumbers.forEach((element, index) => {
+        element.textContent = LOCKER_CONFIG.combination[index];
+      });
+      elements.inlineComboNumbers.forEach((element) => {
+        const index = Number(element.dataset.comboIndex);
+        element.textContent = LOCKER_CONFIG.combination[index];
+      });
+      elements.successMessage.textContent =
+        "You successfully opened the locker using " +
+        first + "–" + second + "–" + third + ".";
+      elements.numberPlate.textContent = "CCMS • " + LOCKER_CONFIG.lockerNumber;
+      const isDefaultCombination = LOCKER_CONFIG.combination.every(
+        (number, index) => number === DEFAULT_COMBINATION[index]
+      );
+      elements.defaultCodeButton.textContent =
+        isDefaultCombination ? "Default Code" : "Restore Default";
+      elements.defaultCodeButton.setAttribute(
+        "aria-label",
+        isDefaultCombination
+          ? "The default combination " + DEFAULT_COMBINATION.join("–") + " is active"
+          : "Restore the default combination " + DEFAULT_COMBINATION.join("–")
+      );
+      elements.defaultCodeButton.disabled = isDefaultCombination;
+    }
+
+    function setPracticeCombination(combination, feedbackMessage) {
+      LOCKER_CONFIG.combination = [...combination];
+      updateConfigText();
+      resetAttempt({
+        preserveMode: true,
+        feedbackMessage,
+        announce: true
+      });
+    }
+
+    function generateRandomCombination() {
+      const availableNumbers = Array.from(
+        { length: TOTAL_NUMBERS - 1 },
+        (_, index) => index + 1
+      );
+      let nextCombination;
+
+      do {
+        const numberPool = [...availableNumbers];
+        nextCombination = [];
+
+        while (nextCombination.length < 3) {
+          const randomIndex = Math.floor(Math.random() * numberPool.length);
+          nextCombination.push(numberPool.splice(randomIndex, 1)[0]);
+        }
+      } while (
+        nextCombination.every(
+          (number, index) => number === LOCKER_CONFIG.combination[index]
+        )
+      );
+
+      setPracticeCombination(
+        nextCombination,
+        "Now practicing " + nextCombination.join("–") +
+          ". Start on 0, turn RIGHT ↻ three full rotations, and stop on 0 again."
+      );
+    }
+
+    function restoreDefaultCombination() {
+      setPracticeCombination(
+        DEFAULT_COMBINATION,
+        "Practice combination restored to " +
+          DEFAULT_COMBINATION.join("–") + ". The dial has been reset to 0."
+      );
+    }
+
+    function getInstruction() {
+      const [first, second, third] = LOCKER_CONFIG.combination;
+
+      if (state.mode === "independent") {
+        if (state.opened) {
+          return {
+            kicker: "Complete",
+            text: "Locker opened! You are locker ready!"
+          };
+        }
+        return {
+          kicker: "Independent Practice",
+          text: "Remember: start on 0; turn RIGHT ↻ three full rotations and stop on 0; turn RIGHT ↻ to the first number; turn LEFT ↺ past the second number once and stop on it the second time; turn RIGHT ↻ to the third number; pull."
+        };
+      }
+
+      if (state.phase === "first" && !state.clearConfirmed) {
+        const turns = Math.floor(state.firstRightSteps / TOTAL_NUMBERS);
+        const remaining = Math.max(0, LOCKER_CONFIG.minimumClearRotations - turns);
+        return {
+          kicker: "Step 1 • Clear the lock" + (turns ? " • " + turns + " of " + LOCKER_CONFIG.minimumClearRotations + " turns" : ""),
+          text: remaining > 0
+            ? "Start on 0. Turn RIGHT / CLOCKWISE ↻ three full rotations to clear the lock. After the third rotation, stop on 0 again."
+            : "You completed three full rotations. Keep turning RIGHT ↻ until 0 reaches the pointer, then stop on 0."
+        };
+      }
+
+      if (state.phase === "first") {
+        return {
+          kicker: "Step 2 • First number",
+          text: "The lock is clear. Now turn RIGHT / CLOCKWISE ↻ and stop when the first number, " + first + ", reaches the pointer."
+        };
+      }
+
+      if (state.phase === "second" && state.secondNumberPasses === 0) {
+        return {
+          kicker: "Step 3 • Second number",
+          text: "Turn LEFT / COUNTERCLOCKWISE ↺. When " + second + " reaches the pointer the first time, pass it without stopping. Keep turning LEFT ↺."
+        };
+      }
+
+      if (state.phase === "second") {
+        return {
+          kicker: "Step 3 • Second number",
+          text: "You passed " + second + " the first time. Continue turning LEFT ↺ all the way around, then stop on " + second + " when it reaches the pointer the second time."
+        };
+      }
+
+      if (state.phase === "third") {
+        return {
+          kicker: "Step 4 • Third number",
+          text: "Now turn RIGHT / CLOCKWISE ↻ and stop when the third number, " + third + ", reaches the pointer. Do not make another full rotation."
+        };
+      }
+
+      if (state.phase === "ready") {
+        return {
+          kicker: "Step 5 • Open",
+          text: "You entered the combination correctly. Pull the handle!"
+        };
+      }
+
+      return {
+        kicker: "Complete",
+        text: "Locker opened! You are locker ready!"
+      };
+    }
+
+    function getProgressIndex() {
+      if (state.opened) return 4;
+      if (state.phase === "ready") return 4;
+      if (state.phase === "third") return 3;
+      if (state.phase === "second") return 2;
+      if (state.clearConfirmed) return 1;
+      return 0;
+    }
+
+    function getTargetIndex() {
+      if (state.mode !== "guided") return -1;
+      if (state.phase === "first" && state.clearConfirmed) return 0;
+      if (state.phase === "second") return 1;
+      if (state.phase === "third") return 2;
+      return -1;
+    }
+
+    function getActiveTargetValue() {
+      if (state.mode !== "guided") return null;
+      if (state.phase === "first" && !state.clearConfirmed) return 0;
+      const targetIndex = getTargetIndex();
+      return targetIndex >= 0 ? LOCKER_CONFIG.combination[targetIndex] : null;
+    }
+
+    function updateInterface() {
+      const instruction = getInstruction();
+      elements.stepKicker.textContent = instruction.kicker;
+      elements.instructionText.textContent = instruction.text;
+      elements.coachTitle.textContent =
+        state.mode === "guided" ? "Guided Practice" : "Independent Practice";
+
+      const progressIndex = getProgressIndex();
+      elements.progressItems.forEach((item, index) => {
+        item.classList.toggle("complete", index < progressIndex || state.opened);
+        item.classList.toggle("current", index === progressIndex && !state.opened);
+        if (index < progressIndex || state.opened) {
+          item.setAttribute("aria-label", item.textContent.trim() + ", complete");
+        } else if (index === progressIndex) {
+          item.setAttribute("aria-label", item.textContent.trim() + ", current");
+        } else {
+          item.removeAttribute("aria-label");
+        }
+      });
+
+      const targetIndex = getTargetIndex();
+      elements.comboNumbers.forEach((element, index) => {
+        element.classList.toggle("target", index === targetIndex);
+      });
+
+      const targetValue = getActiveTargetValue();
+      const targetArrived = targetValue !== null && state.currentNumber === targetValue;
+      document.querySelectorAll(".dial-tick").forEach((element) => {
+        const isTarget = targetValue !== null &&
+          Number(element.dataset.dialNumber) === targetValue;
+        element.classList.toggle(
+          "target-tick",
+          isTarget
+        );
+        element.classList.toggle("target-arrived", isTarget && targetArrived);
+      });
+      elements.currentNumber.parentElement.classList.toggle(
+        "target-arrived",
+        targetArrived
+      );
+
+      elements.guidedModeButton.classList.toggle("active", state.mode === "guided");
+      elements.independentModeButton.classList.toggle("active", state.mode === "independent");
+      elements.guidedModeButton.setAttribute("aria-pressed", String(state.mode === "guided"));
+      elements.independentModeButton.setAttribute("aria-pressed", String(state.mode === "independent"));
+      elements.combinationDisplay.setAttribute(
+        "aria-label",
+        "Practice combination " + LOCKER_CONFIG.combination.join(", ")
+      );
+    }
+
+    function setFeedback(message, tone = "info", announce = false) {
+      elements.feedback.textContent = message;
+      elements.feedback.classList.remove("success", "caution");
+      if (tone === "success") elements.feedback.classList.add("success");
+      if (tone === "caution") elements.feedback.classList.add("caution");
+      if (announce) {
+        elements.announcer.textContent = "";
+        window.setTimeout(() => {
+          elements.announcer.textContent = message;
+        }, 25);
+      }
+    }
+
+    function setDialVisual(angle, animate = false) {
+      if (animate && !state.reduceMotion) {
+        elements.dialSvg.style.transition = "transform 180ms ease-out";
+        window.setTimeout(() => {
+          elements.dialSvg.style.transition = "";
+        }, 210);
+      } else {
+        elements.dialSvg.style.transition = "";
+      }
+      elements.dialSvg.style.transform = "rotate(" + angle + "deg)";
+    }
+
+    function updateDialReadout() {
+      elements.currentNumber.textContent = formatNumber(state.currentNumber);
+      elements.dial.setAttribute("aria-valuenow", String(state.currentNumber));
+      elements.dial.setAttribute("aria-valuetext", "Dial number " + state.currentNumber);
+    }
+
+    function playTick() {
+      if (state.muted) return;
+      try {
+        if (!audioContext) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioContext = new AudioContextClass();
+        }
+        if (audioContext.state === "suspended") audioContext.resume();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const now = audioContext.currentTime;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(.018, now);
+        gain.gain.exponentialRampToValueAtTime(.001, now + .022);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + .024);
+      } catch (error) {
+        // Sound is optional. The visual practice remains fully functional.
+      }
+    }
+
+    function showDialPulse() {
+      if (state.reduceMotion) return;
+      elements.dial.classList.add("pulse");
+      window.clearTimeout(pulseTimer);
+      pulseTimer = window.setTimeout(() => {
+        elements.dial.classList.remove("pulse");
+      }, 55);
+    }
+
+    function beginInteraction(direction = null) {
+      state.interactionDirection = direction;
+      state.interactionMoved = false;
+    }
+
+    function getExpectedDirection() {
+      if (state.phase === "first") return "right";
+      if (state.phase === "second") return "left";
+      if (state.phase === "third") return "right";
+      return null;
+    }
+
+    function explainExpectedDirection() {
+      const [first, second, third] = LOCKER_CONFIG.combination;
+      if (state.phase === "first" && !state.clearConfirmed) {
+        return "Turn RIGHT ↻ three full rotations and stop on 0 again.";
+      }
+      if (state.phase === "first") {
+        return "Keep turning RIGHT ↻ and stop on the first number, " + first + ".";
+      }
+      if (state.phase === "second") {
+        return "Turn LEFT ↺, pass " + second + " once, and stop on it the second time.";
+      }
+      if (state.phase === "third") {
+        return "Turn RIGHT ↻ directly to the final number, " + third + ".";
+      }
+      return "Follow the direction shown in the Practice Coach.";
+    }
+
+    function registerSignificantError(message, instructionReminder) {
+      if (state.errorResetPending) return;
+      state.errorResetPending = true;
+      elements.startOverButton.classList.add("needs-restart");
+      setFeedback(
+        message + " " + instructionReminder +
+        " The dial is paused so you can see where it happened. Select Start Over when you’re ready to try again.",
+        "caution",
+        true
+      );
+    }
+
+    function handleMovement(direction) {
+      if (state.opened || state.phase === "ready") return false;
+      state.interactionMoved = true;
+
+      if (state.interactionDirection && state.interactionDirection !== direction) {
+        registerSignificantError(
+          "You changed direction during the turn.",
+          "Let’s restart so every step is entered in order."
+        );
+        return false;
+      }
+      state.interactionDirection = direction;
+
+      const [first, second, third] = LOCKER_CONFIG.combination;
+
+      if (state.phase === "first") {
+        if (direction !== "right") {
+          registerSignificantError(
+            "You changed direction too soon.",
+            "Begin on 0. Turn RIGHT ↻ three full rotations and stop on 0 again."
+          );
+          return false;
+        }
+        state.firstRightSteps += 1;
+        state.cleared =
+          state.firstRightSteps >= LOCKER_CONFIG.minimumClearRotations * TOTAL_NUMBERS;
+        return true;
+      }
+
+      if (state.phase === "second") {
+        if (direction !== "left") {
+          registerSignificantError(
+            "You changed direction too soon.",
+            "After the first number, turn LEFT ↺. Pass the second number the first time it reaches the pointer, then stop on it the second time."
+          );
+          return false;
+        }
+
+        state.secondLeftSteps += 1;
+        if (state.currentNumber === second) {
+          state.secondNumberPasses += 1;
+          if (state.secondNumberPasses === 1) {
+            if (state.mode === "guided") {
+              setFeedback(
+                "That was " + second + " the first time. Keep turning LEFT ↺ all the way around, then stop on " + second + " when it reaches the pointer the second time.",
+                "success"
+              );
+            }
+          }
+          if (state.secondNumberPasses > 2) {
+            registerSignificantError(
+              "That was an extra full rotation.",
+              "Pass " + second + " once, then stop on " + second + " the second time it reaches the pointer."
+            );
+            return false;
+          }
+        }
+        return true;
+      }
+
+      if (state.phase === "third") {
+        if (direction !== "right") {
+          registerSignificantError(
+            "You changed direction too soon.",
+            "The final turn goes directly RIGHT ↻."
+          );
+          return false;
+        }
+
+        state.thirdRightSteps += 1;
+        if (state.thirdRightSteps >= TOTAL_NUMBERS) {
+          registerSignificantError(
+            "That was an extra full rotation.",
+            "Turn RIGHT ↻ directly to the final number without circling the dial."
+          );
+          return false;
+        }
+        if (state.currentNumber === third) {
+          state.sawThirdTarget = true;
+        }
+        return true;
+      }
+
+      return false;
+    }
+
+    function applyOneStep(direction) {
+      if (state.opened || state.phase === "ready" || state.errorResetPending) return;
+
+      const expectedDirection = getExpectedDirection();
+      if (expectedDirection && direction !== expectedDirection) {
+        state.interactionDirection = null;
+        state.interactionMoved = false;
+        setFeedback(
+          "That turn goes the other direction. " + explainExpectedDirection() +
+          " The dial is still active—turn the correct way to continue.",
+          "caution",
+          true
+        );
+        return;
+      }
+
+      const stepDelta = direction === "right" ? 1 : -1;
+      state.stepPosition += stepDelta;
+      state.currentNumber = mod(-state.stepPosition, TOTAL_NUMBERS);
+      state.visualAngle = state.stepPosition * DEGREES_PER_NUMBER;
+
+      const valid = handleMovement(direction);
+      if (!valid) {
+        // Preserve the exact position where the issue occurred. Previously,
+        // the app automatically returned to 0 before a student could read the
+        // explanation, which made valid random combinations seem broken.
+        state.visualAngle = state.stepPosition * DEGREES_PER_NUMBER;
+        updateDialReadout();
+        setDialVisual(state.visualAngle);
+        updateInterface();
+        return;
+      }
+
+      updateDialReadout();
+      setDialVisual(state.visualAngle);
+      showDialPulse();
+      playTick();
+      updateInterface();
+    }
+
+    function processVisualAngle(targetAngle) {
+      const targetStepPosition = Math.round(targetAngle / DEGREES_PER_NUMBER);
+      const direction = targetStepPosition > state.stepPosition ? "right" : "left";
+      const stepDifference = Math.abs(targetStepPosition - state.stepPosition);
+
+      // Circular dragging naturally includes tiny backward wobbles. Ignore
+      // those one- or two-tick reversals instead of treating them as an
+      // intentional direction change and resetting the student's attempt.
+      if (
+        state.interactionDirection &&
+        state.interactionDirection !== direction &&
+        stepDifference <= 2
+      ) {
+        return;
+      }
+
+      let safety = 0;
+
+      while (state.stepPosition !== targetStepPosition && safety < 80) {
+        if (state.opened) break;
+        const before = state.stepPosition;
+        applyOneStep(direction);
+        if (state.stepPosition === before) break;
+        safety += 1;
+      }
+    }
+
+    function finishInteraction() {
+      stopButtonHold(false);
+      if (state.opened) return;
+
+      state.visualAngle = state.stepPosition * DEGREES_PER_NUMBER;
+      setDialVisual(state.visualAngle, true);
+
+      if (state.errorResetPending) {
+        state.interactionDirection = null;
+        state.interactionMoved = false;
+        return;
+      }
+
+      if (!state.interactionMoved) {
+        state.interactionDirection = null;
+        return;
+      }
+
+      const [first, second, third] = LOCKER_CONFIG.combination;
+
+      if (state.phase === "first") {
+        if (!state.clearConfirmed) {
+          const turns = Math.floor(state.firstRightSteps / TOTAL_NUMBERS);
+          if (!state.cleared) {
+            setFeedback(
+              "Keep turning RIGHT ↻. Complete three full rotations and stop on 0 again (" +
+              turns + " of " + LOCKER_CONFIG.minimumClearRotations + " full rotations complete).",
+              "caution",
+              true
+            );
+          } else if (state.currentNumber === 0) {
+            state.clearConfirmed = true;
+            setFeedback(
+              "The lock is clear! Now turn RIGHT ↻ and stop when the first number, " +
+              first + ", reaches the pointer.",
+              "success",
+              true
+            );
+          } else {
+            setFeedback(
+              "You completed three full rotations. Keep turning RIGHT ↻ until 0 reaches the pointer, then stop on 0.",
+              "info",
+              true
+            );
+          }
+        } else if (state.currentNumber === first) {
+          state.phase = "second";
+          state.secondLeftSteps = 0;
+          state.secondNumberPasses = 0;
+          if (state.mode === "guided") {
+            setFeedback(
+              "First number entered! Turn LEFT ↺. Pass " + second +
+              " the first time it reaches the pointer, then stop on " + second +
+              " when it reaches the pointer the second time.",
+              "success",
+              true
+            );
+          }
+        } else {
+          setFeedback(
+            state.mode === "guided"
+              ? "The lock is clear. Keep turning RIGHT ↻ and stop exactly on " + first + "."
+              : "Keep working through the combination.",
+            "info"
+          );
+        }
+      } else if (state.phase === "second") {
+        if (state.currentNumber === second && state.secondNumberPasses === 1) {
+          setFeedback(
+            "That was " + second + " the first time. Do not stop yet. Keep turning LEFT ↺ all the way around and stop on " +
+            second + " the second time it reaches the pointer.",
+            "caution",
+            true
+          );
+        } else if (state.currentNumber === second && state.secondNumberPasses === 2) {
+          state.phase = "third";
+          state.thirdRightSteps = 0;
+          state.sawThirdTarget = false;
+          if (state.mode === "guided") {
+            setFeedback(
+              "Second number entered! Now turn RIGHT ↻ directly to " + third + ".",
+              "success",
+              true
+            );
+          }
+        } else if (state.secondNumberPasses >= 2) {
+          registerSignificantError(
+            "You passed the target number.",
+            "After passing " + second + " once, stop on " + second + " the second time it reaches the pointer."
+          );
+        } else if (state.mode === "guided") {
+          setFeedback(
+            state.secondNumberPasses === 0
+              ? "Keep turning LEFT ↺. Pass " + second + " the first time it reaches the pointer; do not stop there."
+              : "You passed " + second + " once. Continue turning LEFT ↺ all the way around and stop on " +
+                second + " the second time it reaches the pointer.",
+            "info"
+          );
+        }
+      } else if (state.phase === "third") {
+        if (state.currentNumber === third && state.thirdRightSteps < TOTAL_NUMBERS) {
+          state.phase = "ready";
+          if (state.mode === "guided") {
+            setFeedback(
+              "You entered the combination correctly. Pull the handle!",
+              "success",
+              true
+            );
+          }
+        } else if (state.sawThirdTarget) {
+          registerSignificantError(
+            "You passed the target number.",
+            "Turn RIGHT ↻ directly to " + third + " and stop there."
+          );
+        } else if (state.mode === "guided") {
+          setFeedback("Keep turning RIGHT ↻ and stop exactly on " + third + ".", "info");
+        }
+      }
+
+      state.interactionDirection = null;
+      state.interactionMoved = false;
+      updateInterface();
+    }
+
+    function resetAttempt(options = {}) {
+      const preserveMode = options.preserveMode !== false;
+      const requestedMode = preserveMode ? state.mode : (options.mode || "guided");
+
+      stopButtonHold(false);
+      state.mode = requestedMode;
+      state.phase = "first";
+      state.cleared = false;
+      state.clearConfirmed = false;
+      state.currentNumber = 0;
+      state.stepPosition = 0;
+      state.visualAngle = 0;
+      state.firstRightSteps = 0;
+      state.secondLeftSteps = 0;
+      state.thirdRightSteps = 0;
+      state.secondNumberPasses = 0;
+      state.sawThirdTarget = false;
+      state.interactionDirection = null;
+      state.interactionMoved = false;
+      state.errorResetPending = false;
+      state.opened = false;
+      state.drag.active = false;
+      state.drag.pointerId = null;
+
+      elements.dial.classList.remove("dragging", "pulse");
+      elements.startOverButton.classList.remove("needs-restart");
+      elements.handleButton.classList.remove("pulled");
+      elements.lockerFrame.classList.remove("open");
+      elements.confettiLayer.replaceChildren();
+      setDialVisual(0, true);
+      updateDialReadout();
+      updateInterface();
+      setFeedback(
+        options.feedbackMessage ||
+        (state.mode === "guided"
+          ? "Drag the dial, use the turn buttons, or use your keyboard arrow keys."
+          : "The combination is shown above. Complete the full opening sequence on your own."),
+        "info",
+        Boolean(options.announce)
+      );
+    }
+
+    function setMode(mode) {
+      if (mode !== "guided" && mode !== "independent") return;
+      state.mode = mode;
+      resetAttempt({
+        preserveMode: true,
+        feedbackMessage: mode === "guided"
+          ? "Guided Practice started. Turn RIGHT ↻ three full times."
+          : "Independent Practice started. Use the combination above and remember the direction pattern.",
+        announce: true
+      });
+    }
+
+    function pullHandle() {
+      if (state.opened) return;
+
+      elements.handleButton.classList.add("pulled");
+      window.setTimeout(() => {
+        if (!state.opened) elements.handleButton.classList.remove("pulled");
+      }, 360);
+
+      if (state.phase !== "ready") {
+        const message =
+          "The combination is not complete yet. Finish all three numbers before pulling the handle.";
+        setFeedback(message, "caution", true);
+        return;
+      }
+
+      state.phase = "opened";
+      state.opened = true;
+      elements.lockerFrame.classList.add("open");
+      setFeedback("Locker opened! You are locker ready!", "success", true);
+      updateInterface();
+      createConfetti();
+
+      window.setTimeout(() => {
+        elements.practiceAgainButton.focus();
+      }, state.reduceMotion ? 30 : 1150);
+    }
+
+    function createConfetti() {
+      elements.confettiLayer.replaceChildren();
+      const colors = ["#f5b800", "#ffd75a", "#ffffff", "#aeb5ba", "#62d38b"];
+      const fragment = document.createDocumentFragment();
+      const amount = state.reduceMotion ? 12 : 46;
+
+      for (let index = 0; index < amount; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = (4 + Math.random() * 92) + "%";
+        piece.style.background = colors[index % colors.length];
+        piece.style.animationDelay = (Math.random() * .55) + "s";
+        piece.style.animationDuration = state.reduceMotion ? ".01s" : (2.15 + Math.random() * 1.25) + "s";
+        piece.style.setProperty("--drift", (-70 + Math.random() * 140) + "px");
+        piece.style.setProperty("--spin", (-420 + Math.random() * 840) + "deg");
+        if (index % 3 === 0) piece.style.borderRadius = "50%";
+        fragment.appendChild(piece);
+      }
+      elements.confettiLayer.appendChild(fragment);
+    }
+
+    function pointerAngle(event) {
+      const rect = elements.dial.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      return Math.atan2(event.clientY - centerY, event.clientX - centerX) * 180 / Math.PI;
+    }
+
+    function normalizedAngleDelta(current, previous) {
+      let delta = current - previous;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      return delta;
+    }
+
+    function onDialPointerDown(event) {
+      if (
+        state.opened ||
+        state.phase === "ready" ||
+        state.errorResetPending ||
+        !elements.tutorialOverlay.hidden
+      ) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      event.preventDefault();
+      beginInteraction();
+      state.drag.active = true;
+      state.drag.pointerId = event.pointerId;
+      state.drag.lastAngle = pointerAngle(event);
+      elements.dial.classList.add("dragging");
+      elements.dial.setPointerCapture(event.pointerId);
+    }
+
+    function onDialPointerMove(event) {
+      if (!state.drag.active || event.pointerId !== state.drag.pointerId) return;
+      event.preventDefault();
+      const currentAngle = pointerAngle(event);
+      const delta = normalizedAngleDelta(currentAngle, state.drag.lastAngle);
+      state.drag.lastAngle = currentAngle;
+
+      if (Math.abs(delta) > 60) return;
+      const targetVisualAngle = state.visualAngle + delta;
+      processVisualAngle(targetVisualAngle);
+      state.visualAngle = targetVisualAngle;
+      setDialVisual(state.visualAngle);
+    }
+
+    function onDialPointerEnd(event) {
+      if (!state.drag.active || event.pointerId !== state.drag.pointerId) return;
+      event.preventDefault();
+      state.drag.active = false;
+      state.drag.pointerId = null;
+      elements.dial.classList.remove("dragging");
+      try {
+        elements.dial.releasePointerCapture(event.pointerId);
+      } catch (error) {
+        // The pointer may already have been released by the browser.
+      }
+      finishInteraction();
+    }
+
+    function stopButtonHold(finish = true) {
+      window.clearTimeout(state.hold.timeout);
+      window.clearInterval(state.hold.interval);
+      state.hold.timeout = null;
+      state.hold.interval = null;
+      if (state.hold.button) state.hold.button.classList.remove("active");
+      const hadButton = Boolean(state.hold.button);
+      state.hold.button = null;
+      if (finish && hadButton) finishInteraction();
+    }
+
+    function startButtonHold(direction, button, event) {
+      if (
+        state.opened ||
+        state.phase === "ready" ||
+        state.errorResetPending ||
+        !elements.tutorialOverlay.hidden
+      ) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      event.preventDefault();
+      stopButtonHold(false);
+      beginInteraction(direction);
+      state.hold.button = button;
+      button.classList.add("active");
+      applyOneStep(direction);
+      state.hold.timeout = window.setTimeout(() => {
+        state.hold.interval = window.setInterval(() => {
+          applyOneStep(direction);
+        }, 72);
+      }, 340);
+      button.setPointerCapture(event.pointerId);
+    }
+
+    function openTutorial() {
+      tutorialPreviousFocus = document.activeElement;
+      elements.tutorialOverlay.hidden = false;
+      elements.appShell.setAttribute("aria-hidden", "true");
+      elements.startGuidedButton.focus();
+    }
+
+    function closeTutorial(mode) {
+      elements.tutorialOverlay.hidden = true;
+      elements.appShell.removeAttribute("aria-hidden");
+      if (mode) setMode(mode);
+      const focusTarget = mode ? elements.dial : tutorialPreviousFocus;
+      if (focusTarget && typeof focusTarget.focus === "function") focusTarget.focus();
+    }
+
+    function trapTutorialFocus(event) {
+      if (elements.tutorialOverlay.hidden || event.key !== "Tab") return;
+      const focusable = Array.from(
+        elements.tutorialOverlay.querySelectorAll("button:not([disabled]), [tabindex]:not([tabindex='-1'])")
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    function toggleMute() {
+      state.muted = !state.muted;
+      elements.muteButton.setAttribute("aria-pressed", String(state.muted));
+      elements.muteButton.textContent = state.muted ? "Sound: Off" : "Sound: On";
+      elements.muteButton.setAttribute(
+        "aria-label",
+        state.muted ? "Turn sound effects on" : "Mute sound effects"
+      );
+    }
+
+    function toggleReducedMotion() {
+      state.reduceMotion = !state.reduceMotion;
+      document.body.classList.toggle("reduce-motion", state.reduceMotion);
+      elements.motionButton.setAttribute("aria-pressed", String(state.reduceMotion));
+      elements.motionButton.textContent =
+        state.reduceMotion ? "Motion Reduced" : "Reduce Motion";
+    }
+
+    function onGlobalKeyDown(event) {
+      if (!elements.tutorialOverlay.hidden) {
+        trapTutorialFocus(event);
+        if (event.key === "Escape") closeTutorial();
+        return;
+      }
+
+      const targetTag = document.activeElement ? document.activeElement.tagName : "";
+      const isButtonFocused = targetTag === "BUTTON";
+
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const direction = event.key === "ArrowLeft" ? "left" : "right";
+        if (!event.repeat) beginInteraction(direction);
+        applyOneStep(direction);
+      } else if ((event.key === "Enter" || event.key === " ") && !isButtonFocused) {
+        event.preventDefault();
+        pullHandle();
+      } else if ((event.key === "r" || event.key === "R") && !isButtonFocused) {
+        event.preventDefault();
+        resetAttempt({ preserveMode: true, announce: true });
+      }
+    }
+
+    function onGlobalKeyUp(event) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        finishInteraction();
+      }
+    }
+
+    function wireEvents() {
+      elements.dial.addEventListener("pointerdown", onDialPointerDown);
+      elements.dial.addEventListener("pointermove", onDialPointerMove);
+      elements.dial.addEventListener("pointerup", onDialPointerEnd);
+      elements.dial.addEventListener("pointercancel", onDialPointerEnd);
+
+      [
+        [elements.leftButton, "left"],
+        [elements.rightButton, "right"]
+      ].forEach(([button, direction]) => {
+        button.addEventListener("pointerdown", (event) => {
+          startButtonHold(direction, button, event);
+        });
+        button.addEventListener("pointerup", (event) => {
+          event.preventDefault();
+          stopButtonHold(true);
+        });
+        button.addEventListener("pointercancel", () => stopButtonHold(true));
+        button.addEventListener("lostpointercapture", () => stopButtonHold(true));
+        button.addEventListener("contextmenu", (event) => event.preventDefault());
+      });
+
+      elements.handleButton.addEventListener("click", pullHandle);
+      elements.startOverButton.addEventListener("click", () => {
+        resetAttempt({ preserveMode: true, announce: true });
+        elements.dial.focus();
+      });
+      elements.randomCodeButton.addEventListener("click", generateRandomCombination);
+      elements.defaultCodeButton.addEventListener("click", restoreDefaultCombination);
+      elements.guidedModeButton.addEventListener("click", () => setMode("guided"));
+      elements.independentModeButton.addEventListener("click", () => setMode("independent"));
+      elements.practiceAgainButton.addEventListener("click", () => {
+        resetAttempt({ preserveMode: true, announce: true });
+        elements.dial.focus();
+      });
+      elements.tryIndependentButton.addEventListener("click", () => {
+        setMode("independent");
+        elements.dial.focus();
+      });
+
+      elements.tutorialButton.addEventListener("click", openTutorial);
+      elements.startGuidedButton.addEventListener("click", () => closeTutorial("guided"));
+      elements.skipTutorialButton.addEventListener("click", () => closeTutorial());
+      elements.muteButton.addEventListener("click", toggleMute);
+      elements.motionButton.addEventListener("click", toggleReducedMotion);
+
+      document.addEventListener("keydown", onGlobalKeyDown);
+      document.addEventListener("keyup", onGlobalKeyUp);
+
+      document.addEventListener("dragstart", (event) => {
+        if (elements.dial.contains(event.target)) event.preventDefault();
+      });
+
+      window.addEventListener("blur", () => {
+        if (state.drag.active) {
+          state.drag.active = false;
+          elements.dial.classList.remove("dragging");
+          finishInteraction();
+        }
+        stopButtonHold(true);
+      });
+    }
+
+    function initialize() {
+      if (
+        !Array.isArray(LOCKER_CONFIG.combination) ||
+        LOCKER_CONFIG.combination.length !== 3 ||
+        LOCKER_CONFIG.combination.some(
+          (number) => !Number.isInteger(number) || number < 0 || number >= TOTAL_NUMBERS
+        )
+      ) {
+        throw new Error("LOCKER_CONFIG.combination must contain three whole numbers from 0 through 39.");
+      }
+
+      buildDialFace();
+      updateConfigText();
+      wireEvents();
+      resetAttempt({ preserveMode: false, mode: "guided" });
+      elements.startGuidedButton.focus();
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
