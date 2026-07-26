@@ -4,7 +4,7 @@ An interactive, browser-based practice tool that teaches students the authentic 
 
 ## Live site
 
-The GitHub Pages address will be added here after deployment.
+[Open CCMS Locker Practice](https://axgibson.github.io/ccms-locker-practice/)
 
 ## Features
 
