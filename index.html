@@ -1301,7 +1301,7 @@
         <div class="instruction-card" aria-live="polite" aria-atomic="true">
           <p class="step-kicker" id="stepKicker">Step 1 • Clear the lock</p>
           <p class="instruction-text" id="instructionText">
-            Start on 0. Turn RIGHT / CLOCKWISE ↻ three full rotations, then stop on 0 again.
+            Start on 0. Turn RIGHT / CLOCKWISE → three full rotations, then stop on 0 again.
           </p>
         </div>
 
@@ -1381,11 +1381,11 @@
 
             <div class="control-panel" aria-label="Dial controls">
               <button class="turn-button" id="leftButton" type="button" aria-label="Turn dial left, counterclockwise">
-                <span class="arrow">↺</span>
+                <span class="arrow">←</span>
                 Turn LEFT
               </button>
               <button class="turn-button" id="rightButton" type="button" aria-label="Turn dial right, clockwise">
-                <span class="arrow">↻</span>
+                <span class="arrow">→</span>
                 Turn RIGHT
               </button>
             </div>
@@ -1400,11 +1400,11 @@
           <h3>Direction Check</h3>
           <ul class="direction-key">
             <li>
-              <span class="direction-symbol">↻</span>
+              <span class="direction-symbol">→</span>
               <span><strong>RIGHT / CLOCKWISE</strong><span>Like turning a jar lid closed.</span></span>
             </li>
             <li>
-              <span class="direction-symbol">↺</span>
+              <span class="direction-symbol">←</span>
               <span><strong>LEFT / COUNTERCLOCKWISE</strong><span>The opposite direction.</span></span>
             </li>
           </ul>
@@ -1438,17 +1438,17 @@
         <p>Every turn matters. Follow the direction arrows and stop carefully on each number.</p>
       </div>
       <ol class="tutorial-steps">
-        <li><strong>RIGHT ↻</strong> means clockwise.</li>
-        <li><strong>LEFT ↺</strong> means counterclockwise.</li>
-        <li>Turn the dial to <strong>0</strong>. Then turn <strong>RIGHT ↻ three full rotations</strong>
+        <li><strong>RIGHT →</strong> means clockwise.</li>
+        <li><strong>LEFT ←</strong> means counterclockwise.</li>
+        <li>Turn the dial to <strong>0</strong>. Then turn <strong>RIGHT → three full rotations</strong>
           to clear the lock, and stop on <strong>0</strong> again after the third rotation.</li>
-        <li>Now begin the combination. Turn <strong>RIGHT ↻</strong> and stop when the first number,
+        <li>Now begin the combination. Turn <strong>RIGHT →</strong> and stop when the first number,
           <strong data-combo-index="0">24</strong>, reaches the pointer.</li>
-        <li>Change direction and turn <strong>LEFT ↺</strong>. When the second number,
+        <li>Change direction and turn <strong>LEFT ←</strong>. When the second number,
           <strong data-combo-index="1">12</strong>, reaches the pointer the <strong>first time</strong>,
           pass it without stopping. Keep turning left all the way around, then stop on
           <strong data-combo-index="1">12</strong> when it reaches the pointer the <strong>second time</strong>.</li>
-        <li>Change direction and turn <strong>RIGHT ↻ directly</strong> to the third number,
+        <li>Change direction and turn <strong>RIGHT → directly</strong> to the third number,
           <strong data-combo-index="2">36</strong>. Stop there without making another full rotation.</li>
         <li>After all three numbers have been entered in that exact order, pull the handle. The locker
           should open.</li>
@@ -1685,7 +1685,7 @@
       setPracticeCombination(
         nextCombination,
         "Now practicing " + nextCombination.join("–") +
-          ". Start on 0, turn RIGHT ↻ three full rotations, and stop on 0 again."
+          ". Start on 0, turn RIGHT → three full rotations, and stop on 0 again."
       );
     }
 
@@ -1709,7 +1709,7 @@
         }
         return {
           kicker: "Independent Practice",
-          text: "Remember: start on 0; turn RIGHT ↻ three full rotations and stop on 0; turn RIGHT ↻ to the first number; turn LEFT ↺ past the second number once and stop on it the second time; turn RIGHT ↻ to the third number; pull."
+          text: "Remember: start on 0; turn RIGHT → three full rotations and stop on 0; turn RIGHT → to the first number; turn LEFT ← past the second number once and stop on it the second time; turn RIGHT → to the third number; pull."
         };
       }
 
@@ -1719,36 +1719,36 @@
         return {
           kicker: "Step 1 • Clear the lock" + (turns ? " • " + turns + " of " + LOCKER_CONFIG.minimumClearRotations + " turns" : ""),
           text: remaining > 0
-            ? "Start on 0. Turn RIGHT / CLOCKWISE ↻ three full rotations to clear the lock. After the third rotation, stop on 0 again."
-            : "You completed three full rotations. Keep turning RIGHT ↻ until 0 reaches the pointer, then stop on 0."
+            ? "Start on 0. Turn RIGHT / CLOCKWISE → three full rotations to clear the lock. After the third rotation, stop on 0 again."
+            : "You completed three full rotations. Keep turning RIGHT → until 0 reaches the pointer, then stop on 0."
         };
       }
 
       if (state.phase === "first") {
         return {
           kicker: "Step 2 • First number",
-          text: "The lock is clear. Now turn RIGHT / CLOCKWISE ↻ and stop when the first number, " + first + ", reaches the pointer."
+          text: "The lock is clear. Now turn RIGHT / CLOCKWISE → and stop when the first number, " + first + ", reaches the pointer."
         };
       }
 
       if (state.phase === "second" && state.secondNumberPasses === 0) {
         return {
           kicker: "Step 3 • Second number",
-          text: "Turn LEFT / COUNTERCLOCKWISE ↺. When " + second + " reaches the pointer the first time, pass it without stopping. Keep turning LEFT ↺."
+          text: "Turn LEFT / COUNTERCLOCKWISE ←. When " + second + " reaches the pointer the first time, pass it without stopping. Keep turning LEFT ←."
         };
       }
 
       if (state.phase === "second") {
         return {
           kicker: "Step 3 • Second number",
-          text: "You passed " + second + " the first time. Continue turning LEFT ↺ all the way around, then stop on " + second + " when it reaches the pointer the second time."
+          text: "You passed " + second + " the first time. Continue turning LEFT ← all the way around, then stop on " + second + " when it reaches the pointer the second time."
         };
       }
 
       if (state.phase === "third") {
         return {
           kicker: "Step 4 • Third number",
-          text: "Now turn RIGHT / CLOCKWISE ↻ and stop when the third number, " + third + ", reaches the pointer. Do not make another full rotation."
+          text: "Now turn RIGHT / CLOCKWISE → and stop when the third number, " + third + ", reaches the pointer. Do not make another full rotation."
         };
       }
 
@@ -1920,16 +1920,16 @@
     function explainExpectedDirection() {
       const [first, second, third] = LOCKER_CONFIG.combination;
       if (state.phase === "first" && !state.clearConfirmed) {
-        return "Turn RIGHT ↻ three full rotations and stop on 0 again.";
+        return "Turn RIGHT → three full rotations and stop on 0 again.";
       }
       if (state.phase === "first") {
-        return "Keep turning RIGHT ↻ and stop on the first number, " + first + ".";
+        return "Keep turning RIGHT → and stop on the first number, " + first + ".";
       }
       if (state.phase === "second") {
-        return "Turn LEFT ↺, pass " + second + " once, and stop on it the second time.";
+        return "Turn LEFT ←, pass " + second + " once, and stop on it the second time.";
       }
       if (state.phase === "third") {
-        return "Turn RIGHT ↻ directly to the final number, " + third + ".";
+        return "Turn RIGHT → directly to the final number, " + third + ".";
       }
       return "Follow the direction shown in the Practice Coach.";
     }
@@ -1965,7 +1965,7 @@
         if (direction !== "right") {
           registerSignificantError(
             "You changed direction too soon.",
-            "Begin on 0. Turn RIGHT ↻ three full rotations and stop on 0 again."
+            "Begin on 0. Turn RIGHT → three full rotations and stop on 0 again."
           );
           return false;
         }
@@ -1979,7 +1979,7 @@
         if (direction !== "left") {
           registerSignificantError(
             "You changed direction too soon.",
-            "After the first number, turn LEFT ↺. Pass the second number the first time it reaches the pointer, then stop on it the second time."
+            "After the first number, turn LEFT ←. Pass the second number the first time it reaches the pointer, then stop on it the second time."
           );
           return false;
         }
@@ -1990,7 +1990,7 @@
           if (state.secondNumberPasses === 1) {
             if (state.mode === "guided") {
               setFeedback(
-                "That was " + second + " the first time. Keep turning LEFT ↺ all the way around, then stop on " + second + " when it reaches the pointer the second time.",
+                "That was " + second + " the first time. Keep turning LEFT ← all the way around, then stop on " + second + " when it reaches the pointer the second time.",
                 "success"
               );
             }
@@ -2010,7 +2010,7 @@
         if (direction !== "right") {
           registerSignificantError(
             "You changed direction too soon.",
-            "The final turn goes directly RIGHT ↻."
+            "The final turn goes directly RIGHT →."
           );
           return false;
         }
@@ -2019,7 +2019,7 @@
         if (state.thirdRightSteps >= TOTAL_NUMBERS) {
           registerSignificantError(
             "That was an extra full rotation.",
-            "Turn RIGHT ↻ directly to the final number without circling the dial."
+            "Turn RIGHT → directly to the final number without circling the dial."
           );
           return false;
         }
@@ -2124,7 +2124,7 @@
           const turns = Math.floor(state.firstRightSteps / TOTAL_NUMBERS);
           if (!state.cleared) {
             setFeedback(
-              "Keep turning RIGHT ↻. Complete three full rotations and stop on 0 again (" +
+              "Keep turning RIGHT →. Complete three full rotations and stop on 0 again (" +
               turns + " of " + LOCKER_CONFIG.minimumClearRotations + " full rotations complete).",
               "caution",
               true
@@ -2132,14 +2132,14 @@
           } else if (state.currentNumber === 0) {
             state.clearConfirmed = true;
             setFeedback(
-              "The lock is clear! Now turn RIGHT ↻ and stop when the first number, " +
+              "The lock is clear! Now turn RIGHT → and stop when the first number, " +
               first + ", reaches the pointer.",
               "success",
               true
             );
           } else {
             setFeedback(
-              "You completed three full rotations. Keep turning RIGHT ↻ until 0 reaches the pointer, then stop on 0.",
+              "You completed three full rotations. Keep turning RIGHT → until 0 reaches the pointer, then stop on 0.",
               "info",
               true
             );
@@ -2150,7 +2150,7 @@
           state.secondNumberPasses = 0;
           if (state.mode === "guided") {
             setFeedback(
-              "First number entered! Turn LEFT ↺. Pass " + second +
+              "First number entered! Turn LEFT ←. Pass " + second +
               " the first time it reaches the pointer, then stop on " + second +
               " when it reaches the pointer the second time.",
               "success",
@@ -2160,7 +2160,7 @@
         } else {
           setFeedback(
             state.mode === "guided"
-              ? "The lock is clear. Keep turning RIGHT ↻ and stop exactly on " + first + "."
+              ? "The lock is clear. Keep turning RIGHT → and stop exactly on " + first + "."
               : "Keep working through the combination.",
             "info"
           );
@@ -2168,7 +2168,7 @@
       } else if (state.phase === "second") {
         if (state.currentNumber === second && state.secondNumberPasses === 1) {
           setFeedback(
-            "That was " + second + " the first time. Do not stop yet. Keep turning LEFT ↺ all the way around and stop on " +
+            "That was " + second + " the first time. Do not stop yet. Keep turning LEFT ← all the way around and stop on " +
             second + " the second time it reaches the pointer.",
             "caution",
             true
@@ -2179,7 +2179,7 @@
           state.sawThirdTarget = false;
           if (state.mode === "guided") {
             setFeedback(
-              "Second number entered! Now turn RIGHT ↻ directly to " + third + ".",
+              "Second number entered! Now turn RIGHT → directly to " + third + ".",
               "success",
               true
             );
@@ -2192,8 +2192,8 @@
         } else if (state.mode === "guided") {
           setFeedback(
             state.secondNumberPasses === 0
-              ? "Keep turning LEFT ↺. Pass " + second + " the first time it reaches the pointer; do not stop there."
-              : "You passed " + second + " once. Continue turning LEFT ↺ all the way around and stop on " +
+              ? "Keep turning LEFT ←. Pass " + second + " the first time it reaches the pointer; do not stop there."
+              : "You passed " + second + " once. Continue turning LEFT ← all the way around and stop on " +
                 second + " the second time it reaches the pointer.",
             "info"
           );
@@ -2211,10 +2211,10 @@
         } else if (state.sawThirdTarget) {
           registerSignificantError(
             "You passed the target number.",
-            "Turn RIGHT ↻ directly to " + third + " and stop there."
+            "Turn RIGHT → directly to " + third + " and stop there."
           );
         } else if (state.mode === "guided") {
-          setFeedback("Keep turning RIGHT ↻ and stop exactly on " + third + ".", "info");
+          setFeedback("Keep turning RIGHT → and stop exactly on " + third + ".", "info");
         }
       }
 
@@ -2271,7 +2271,7 @@
       resetAttempt({
         preserveMode: true,
         feedbackMessage: mode === "guided"
-          ? "Guided Practice started. Turn RIGHT ↻ three full times."
+          ? "Guided Practice started. Turn RIGHT → three full times."
           : "Independent Practice started. Use the combination above and remember the direction pattern.",
         announce: true
       });
