@@ -983,7 +983,7 @@
       inset: 0;
       display: grid;
       place-items: center;
-      padding: 18px;
+      padding: 8px;
       background: rgba(0, 0, 0, .78);
       backdrop-filter: blur(6px);
     }
@@ -993,8 +993,9 @@
     }
 
     .tutorial-card {
-      width: min(720px, 100%);
-      max-height: min(680px, calc(100vh - 32px));
+      width: min(800px, 100%);
+      max-height: min(760px, calc(100vh - 16px));
+      max-height: min(760px, calc(100dvh - 16px));
       overflow: auto;
       border: 1px solid rgba(255, 255, 255, .22);
       border-radius: 22px;
@@ -2420,7 +2421,20 @@
       tutorialPreviousFocus = document.activeElement;
       elements.tutorialOverlay.hidden = false;
       elements.appShell.setAttribute("aria-hidden", "true");
-      elements.startGuidedButton.focus();
+      resetTutorialScroll();
+    }
+
+    function resetTutorialScroll() {
+      const tutorialCard = elements.tutorialOverlay.querySelector(".tutorial-card");
+      if (!tutorialCard) return;
+
+      tutorialCard.scrollTop = 0;
+      elements.startGuidedButton.focus({ preventScroll: true });
+
+      // Keep the tutorial at Step 1 after the dialog finishes rendering.
+      window.requestAnimationFrame(() => {
+        tutorialCard.scrollTop = 0;
+      });
     }
 
     function closeTutorial(mode) {
@@ -2574,7 +2588,7 @@
       updateConfigText();
       wireEvents();
       resetAttempt({ preserveMode: false, mode: "guided" });
-      elements.startGuidedButton.focus();
+      resetTutorialScroll();
     }
 
     initialize();
