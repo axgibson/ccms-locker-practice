@@ -212,7 +212,7 @@
 
     .mode-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 7px;
       padding: 12px;
     }
@@ -232,6 +232,109 @@
       background: var(--gold);
       font-weight: 900;
       box-shadow: 0 5px 16px rgba(245, 184, 0, .22);
+    }
+
+    .challenge-card {
+      margin: 0 12px 12px;
+      padding: 12px;
+      border: 1px solid rgba(245, 184, 0, .4);
+      border-radius: 13px;
+      background:
+        linear-gradient(135deg, rgba(245, 184, 0, .13), transparent 52%),
+        rgba(255, 255, 255, .045);
+    }
+
+    .challenge-card[hidden] {
+      display: none;
+    }
+
+    .challenge-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .challenge-heading strong {
+      color: var(--gold-bright);
+      font-size: .88rem;
+    }
+
+    .challenge-heading span {
+      color: var(--gray-300);
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .challenge-rounds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .challenge-round {
+      min-width: 0;
+      padding: 8px 5px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 9px;
+      color: var(--gray-500);
+      background: rgba(0, 0, 0, .18);
+      font-size: .67rem;
+      font-weight: 850;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .challenge-round.current {
+      color: var(--white);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(245, 184, 0, .13);
+    }
+
+    .challenge-round.complete {
+      color: #111;
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .round-stars {
+      display: block;
+      min-height: 15px;
+      margin-top: 3px;
+      color: var(--gold-bright);
+      font-size: .72rem;
+      letter-spacing: -.05em;
+    }
+
+    .challenge-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .stat-chip {
+      flex: 1;
+      min-width: 76px;
+      padding: 6px 7px;
+      border-radius: 8px;
+      color: var(--gray-100);
+      background: rgba(0, 0, 0, .25);
+      font-size: .69rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .stat-chip strong {
+      color: var(--gold-bright);
+    }
+
+    .challenge-note {
+      margin: 8px 0 0;
+      color: var(--gray-300);
+      font-size: .7rem;
+      line-height: 1.35;
     }
 
     .combination-card {
@@ -297,6 +400,10 @@
       opacity: .48;
       cursor: default;
       box-shadow: none;
+    }
+
+    .app-shell.challenge-mode .combination-tools {
+      display: none;
     }
 
     .instruction-card {
@@ -553,6 +660,74 @@
       display: grid;
       gap: 8px;
     }
+
+    .challenge-result {
+      margin: 10px 0 12px;
+      padding: 10px;
+      border: 1px solid rgba(245, 184, 0, .42);
+      border-radius: 11px;
+      color: var(--gray-100);
+      background: rgba(245, 184, 0, .1);
+      font-size: .82rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .challenge-result[hidden] {
+      display: none;
+    }
+
+    .show-teacher {
+      display: block;
+      margin-top: 7px;
+      color: var(--gold-bright);
+      font-size: clamp(.9rem, 2.4vw, 1.08rem);
+      font-weight: 1000;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+    }
+
+    .locker-rewards {
+      position: absolute;
+      z-index: 1;
+      inset: 20% 5% 5%;
+      pointer-events: none;
+    }
+
+    .locker-reward {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 2px solid rgba(255, 255, 255, .28);
+      border-radius: 12px;
+      color: #151719;
+      background: linear-gradient(145deg, #ffd75a, #f5b800);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, .32);
+      font-size: 1.35rem;
+      font-weight: 1000;
+      opacity: .1;
+      filter: grayscale(1);
+      transform: scale(.72) rotate(-8deg);
+      transition: opacity .45s ease, filter .45s ease, transform .45s ease;
+    }
+
+    .locker-reward.earned {
+      opacity: 1;
+      filter: none;
+      transform: scale(1) rotate(-4deg);
+    }
+
+    .locker-reward:nth-child(1) { top: 0; left: 3%; }
+    .locker-reward:nth-child(2) { top: 3%; right: 2%; transform: scale(.72) rotate(7deg); }
+    .locker-reward:nth-child(2).earned { transform: scale(1) rotate(5deg); }
+    .locker-reward:nth-child(3) { top: 36%; left: 0; }
+    .locker-reward:nth-child(4) { top: 40%; right: 0; transform: scale(.72) rotate(7deg); }
+    .locker-reward:nth-child(4).earned { transform: scale(1) rotate(5deg); }
+    .locker-reward:nth-child(5) { bottom: 2%; left: 7%; }
+    .locker-reward:nth-child(6) { right: 7%; bottom: 0; transform: scale(.72) rotate(7deg); }
+    .locker-reward:nth-child(6).earned { transform: scale(1) rotate(5deg); }
 
     .locker-door {
       position: absolute;
@@ -1244,6 +1419,7 @@
       .combination-tools {
         grid-template-columns: 1fr;
       }
+
     }
 
     @media (min-width: 900px) and (max-height: 790px) {
@@ -1329,10 +1505,38 @@
         <div class="mode-switch" role="group" aria-label="Practice mode">
           <button class="mode-button active" id="guidedModeButton" type="button" aria-pressed="true">Guided</button>
           <button class="mode-button" id="independentModeButton" type="button" aria-pressed="false">Independent</button>
+          <button class="mode-button" id="challengeModeButton" type="button" aria-pressed="false">Challenge</button>
+        </div>
+
+        <div class="challenge-card" id="challengeCard" hidden>
+          <div class="challenge-heading">
+            <strong id="challengeRoundTitle">Round 1: Training</strong>
+            <span id="challengeBadgeLabel">Locker Ready Badge • 0/3</span>
+          </div>
+          <div class="challenge-rounds" aria-label="Locker Ready Challenge progress">
+            <div class="challenge-round current" data-challenge-round="0">
+              Training
+              <span class="round-stars" data-round-stars="0" aria-label="Not completed"></span>
+            </div>
+            <div class="challenge-round" data-challenge-round="1">
+              Independent
+              <span class="round-stars" data-round-stars="1" aria-label="Not completed"></span>
+            </div>
+            <div class="challenge-round" data-challenge-round="2">
+              Random Code
+              <span class="round-stars" data-round-stars="2" aria-label="Not completed"></span>
+            </div>
+          </div>
+          <div class="challenge-stats">
+            <span class="stat-chip">Corrections: <strong id="correctionCount">0</strong></span>
+            <span class="stat-chip" id="timerChip">Timer: <strong id="challengeTimer">Off</strong></span>
+            <span class="stat-chip">Streak: <strong id="challengeStreak">0</strong></span>
+          </div>
+          <p class="challenge-note" id="challengeNote">Complete all three rounds to earn your Locker Ready badge. Accuracy matters more than speed.</p>
         </div>
 
         <div class="combination-card" aria-label="Practice combination">
-          <span class="label">Practice Combination</span>
+          <span class="label" id="combinationLabel">Practice Combination</span>
           <div class="combination" id="combinationDisplay">
             <span class="combo-number" data-combo-index="0">24</span>
             <span class="combo-dash">–</span>
@@ -1380,10 +1584,19 @@
               <span class="book"></span>
               <span class="book"></span>
             </div>
+            <div class="locker-rewards" id="lockerRewards">
+              <span class="locker-reward" data-reward="0" title="Warrior sticker">W</span>
+              <span class="locker-reward" data-reward="1" title="Gold star">★</span>
+              <span class="locker-reward" data-reward="2" title="Backpack">🎒</span>
+              <span class="locker-reward" data-reward="3" title="Basketball">🏀</span>
+              <span class="locker-reward" data-reward="4" title="Books">📚</span>
+              <span class="locker-reward" data-reward="5" title="Headphones">🎧</span>
+            </div>
             <div class="success-content" id="successContent">
               <div class="success-icon">✓</div>
-              <h2>Locker Ready!</h2>
+              <h2 id="successTitle">Locker Ready!</h2>
               <p id="successMessage">You successfully opened the locker using 24–12–36.</p>
+              <div class="challenge-result" id="challengeResult" hidden></div>
               <div class="success-actions">
                 <button class="button primary" id="practiceAgainButton" type="button">Practice Again</button>
                 <button class="button" id="tryIndependentButton" type="button">Try Independent Mode</button>
@@ -1555,6 +1768,18 @@
       opened: false,
       muted: false,
       reduceMotion: false,
+      challenge: {
+        round: 0,
+        roundStars: [0, 0, 0],
+        corrections: 0,
+        successfulOpens: 0,
+        mastered: false,
+        timerUnlocked: false,
+        bonus: false,
+        streak: 0,
+        bestTime: null,
+        startedAt: null
+      },
       drag: {
         active: false,
         pointerId: null,
@@ -1572,6 +1797,18 @@
       coachTitle: document.getElementById("coachTitle"),
       guidedModeButton: document.getElementById("guidedModeButton"),
       independentModeButton: document.getElementById("independentModeButton"),
+      challengeModeButton: document.getElementById("challengeModeButton"),
+      challengeCard: document.getElementById("challengeCard"),
+      challengeRoundTitle: document.getElementById("challengeRoundTitle"),
+      challengeBadgeLabel: document.getElementById("challengeBadgeLabel"),
+      challengeRounds: Array.from(document.querySelectorAll("[data-challenge-round]")),
+      roundStars: Array.from(document.querySelectorAll("[data-round-stars]")),
+      correctionCount: document.getElementById("correctionCount"),
+      challengeTimer: document.getElementById("challengeTimer"),
+      timerChip: document.getElementById("timerChip"),
+      challengeStreak: document.getElementById("challengeStreak"),
+      challengeNote: document.getElementById("challengeNote"),
+      combinationLabel: document.getElementById("combinationLabel"),
       comboNumbers: Array.from(document.querySelectorAll(".combo-number")),
       inlineComboNumbers: Array.from(document.querySelectorAll("[data-combo-index]")),
       combinationDisplay: document.getElementById("combinationDisplay"),
@@ -1593,7 +1830,10 @@
       confettiLayer: document.getElementById("confettiLayer"),
       practiceAgainButton: document.getElementById("practiceAgainButton"),
       tryIndependentButton: document.getElementById("tryIndependentButton"),
+      successTitle: document.getElementById("successTitle"),
       successMessage: document.getElementById("successMessage"),
+      challengeResult: document.getElementById("challengeResult"),
+      lockerRewards: Array.from(document.querySelectorAll("[data-reward]")),
       tutorialOverlay: document.getElementById("tutorialOverlay"),
       tutorialButton: document.getElementById("tutorialButton"),
       startGuidedButton: document.getElementById("startGuidedButton"),
@@ -1607,6 +1847,7 @@
     let audioContext = null;
     let pulseTimer = null;
     let tutorialPreviousFocus = null;
+    let challengeTimerInterval = null;
 
     function mod(value, divisor) {
       return ((value % divisor) + divisor) % divisor;
@@ -1614,6 +1855,120 @@
 
     function formatNumber(value) {
       return String(value).padStart(2, "0");
+    }
+
+    function isChallengeMode() {
+      return state.mode === "challenge";
+    }
+
+    function isGuidanceActive() {
+      return state.mode === "guided" ||
+        (isChallengeMode() && state.challenge.round === 0 && !state.challenge.bonus);
+    }
+
+    function formatElapsed(milliseconds) {
+      const totalSeconds = Math.max(0, milliseconds) / 1000;
+      return totalSeconds < 60
+        ? totalSeconds.toFixed(1) + "s"
+        : Math.floor(totalSeconds / 60) + "m " + Math.floor(totalSeconds % 60) + "s";
+    }
+
+    function starsForCorrections(corrections) {
+      if (corrections === 0) return 3;
+      if (corrections === 1) return 2;
+      return 1;
+    }
+
+    function starsText(count) {
+      return "★".repeat(count) + "☆".repeat(Math.max(0, 3 - count));
+    }
+
+    function recordCorrection() {
+      if (!isChallengeMode() || state.opened) return;
+      state.challenge.corrections += 1;
+      if (state.challenge.bonus) state.challenge.streak = 0;
+      updateChallengeInterface();
+    }
+
+    function startChallengeTimer() {
+      window.clearInterval(challengeTimerInterval);
+      state.challenge.startedAt = Date.now();
+      if (!state.challenge.bonus) return;
+      challengeTimerInterval = window.setInterval(() => {
+        if (!state.opened && state.challenge.startedAt) updateChallengeInterface();
+      }, 100);
+    }
+
+    function stopChallengeTimer() {
+      window.clearInterval(challengeTimerInterval);
+      challengeTimerInterval = null;
+      if (!state.challenge.startedAt) return null;
+      return Date.now() - state.challenge.startedAt;
+    }
+
+    function updateChallengeInterface() {
+      const challenge = state.challenge;
+      const completedRounds = challenge.roundStars.filter((stars) => stars > 0).length;
+      const roundNames = ["Training", "Independent", "Random Code"];
+
+      elements.challengeCard.hidden = !isChallengeMode();
+      if (!isChallengeMode()) return;
+
+      elements.challengeRoundTitle.textContent = challenge.bonus
+        ? "Bonus: Random Code"
+        : "Round " + (challenge.round + 1) + ": " + roundNames[challenge.round];
+      elements.challengeBadgeLabel.textContent =
+        "Locker Ready Badge • " + completedRounds + "/3";
+      elements.challengeRounds.forEach((element, index) => {
+        element.classList.toggle("complete", challenge.roundStars[index] > 0);
+        element.classList.toggle(
+          "current",
+          !challenge.bonus && index === challenge.round && challenge.roundStars[index] === 0
+        );
+      });
+      elements.roundStars.forEach((element, index) => {
+        const stars = challenge.roundStars[index];
+        element.textContent = stars ? starsText(stars) : "";
+        element.setAttribute(
+          "aria-label",
+          stars ? stars + " of 3 accuracy stars" : "Not completed"
+        );
+      });
+      elements.correctionCount.textContent = String(challenge.corrections);
+      elements.challengeStreak.textContent = String(challenge.streak);
+
+      if (challenge.bonus && challenge.startedAt && !state.opened) {
+        elements.challengeTimer.textContent = formatElapsed(Date.now() - challenge.startedAt);
+      } else if (challenge.bestTime !== null) {
+        elements.challengeTimer.textContent = "Best " + formatElapsed(challenge.bestTime);
+      } else {
+        elements.challengeTimer.textContent = challenge.timerUnlocked ? "Ready" : "Locked";
+      }
+
+      elements.challengeNote.textContent = challenge.bonus
+        ? "Bonus run: open random lockers, build a streak, and beat your best time. Progress lasts only in this browser tab."
+        : challenge.mastered && !challenge.timerUnlocked
+          ? "Badge earned! Replay the challenge and earn three stars in any round to unlock the timed bonus."
+          : "Complete all three rounds to earn your Locker Ready badge. Earn three stars in any round to unlock the timed bonus.";
+
+      const rewardCount = Math.min(challenge.successfulOpens, elements.lockerRewards.length);
+      elements.lockerRewards.forEach((element, index) => {
+        element.classList.toggle("earned", index < rewardCount);
+      });
+    }
+
+    function resetChallengeProgress() {
+      state.challenge.round = 0;
+      state.challenge.roundStars = [0, 0, 0];
+      state.challenge.corrections = 0;
+      state.challenge.successfulOpens = 0;
+      state.challenge.mastered = false;
+      state.challenge.timerUnlocked = false;
+      state.challenge.bonus = false;
+      state.challenge.streak = 0;
+      state.challenge.bestTime = null;
+      state.challenge.startedAt = null;
+      elements.lockerRewards.forEach((element) => element.classList.remove("earned"));
     }
 
     function buildDialFace() {
@@ -1709,7 +2064,7 @@
       });
     }
 
-    function generateRandomCombination() {
+    function createRandomCombination() {
       const availableNumbers = Array.from(
         { length: TOTAL_NUMBERS - 1 },
         (_, index) => index + 1
@@ -1730,6 +2085,13 @@
         )
       );
 
+      return nextCombination;
+    }
+
+    function generateRandomCombination() {
+      if (isChallengeMode()) return;
+      const nextCombination = createRandomCombination();
+
       setPracticeCombination(
         nextCombination,
         "Now practicing " + nextCombination.join("–") +
@@ -1738,6 +2100,7 @@
     }
 
     function restoreDefaultCombination() {
+      if (isChallengeMode()) return;
       setPracticeCombination(
         DEFAULT_COMBINATION,
         "Practice combination restored to " +
@@ -1748,7 +2111,10 @@
     function getInstruction() {
       const [first, second, third] = LOCKER_CONFIG.combination;
 
-      if (state.mode === "independent") {
+      if (
+        state.mode === "independent" ||
+        (isChallengeMode() && (state.challenge.round > 0 || state.challenge.bonus))
+      ) {
         if (state.opened) {
           return {
             kicker: "Complete",
@@ -1756,7 +2122,11 @@
           };
         }
         return {
-          kicker: "Independent Practice",
+          kicker: isChallengeMode()
+            ? (state.challenge.bonus
+              ? "Bonus Random Run"
+              : "Challenge Round " + (state.challenge.round + 1))
+            : "Independent Practice",
           text: "Remember: start on 0; turn RIGHT → three full rotations and stop on 0; turn RIGHT → to the first number; turn LEFT ← past the second number once and stop on it the second time; turn RIGHT → to the third number; pull."
         };
       }
@@ -1823,7 +2193,7 @@
     }
 
     function getTargetIndex() {
-      if (state.mode !== "guided") return -1;
+      if (!isGuidanceActive()) return -1;
       if (state.phase === "first" && state.clearConfirmed) return 0;
       if (state.phase === "second") return 1;
       if (state.phase === "third") return 2;
@@ -1831,7 +2201,7 @@
     }
 
     function getActiveTargetValue() {
-      if (state.mode !== "guided") return null;
+      if (!isGuidanceActive()) return null;
       if (state.phase === "first" && !state.clearConfirmed) return 0;
       const targetIndex = getTargetIndex();
       return targetIndex >= 0 ? LOCKER_CONFIG.combination[targetIndex] : null;
@@ -1842,7 +2212,14 @@
       elements.stepKicker.textContent = instruction.kicker;
       elements.instructionText.textContent = instruction.text;
       elements.coachTitle.textContent =
-        state.mode === "guided" ? "Guided Practice" : "Independent Practice";
+        state.mode === "guided"
+          ? "Guided Practice"
+          : state.mode === "independent"
+            ? "Independent Practice"
+            : "Locker Ready Challenge";
+      elements.appShell.classList.toggle("challenge-mode", isChallengeMode());
+      elements.combinationLabel.textContent =
+        isChallengeMode() ? "Challenge Combination" : "Practice Combination";
 
       const progressIndex = getProgressIndex();
       elements.progressItems.forEach((item, index) => {
@@ -1880,12 +2257,20 @@
 
       elements.guidedModeButton.classList.toggle("active", state.mode === "guided");
       elements.independentModeButton.classList.toggle("active", state.mode === "independent");
+      elements.challengeModeButton.classList.toggle("active", state.mode === "challenge");
       elements.guidedModeButton.setAttribute("aria-pressed", String(state.mode === "guided"));
       elements.independentModeButton.setAttribute("aria-pressed", String(state.mode === "independent"));
+      elements.challengeModeButton.setAttribute("aria-pressed", String(state.mode === "challenge"));
+      elements.randomCodeButton.disabled = isChallengeMode();
+      elements.defaultCodeButton.disabled = isChallengeMode() ||
+        LOCKER_CONFIG.combination.every(
+          (number, index) => number === DEFAULT_COMBINATION[index]
+        );
       elements.combinationDisplay.setAttribute(
         "aria-label",
         "Practice combination " + LOCKER_CONFIG.combination.join(", ")
       );
+      updateChallengeInterface();
     }
 
     function setFeedback(message, tone = "info", announce = false) {
@@ -1984,6 +2369,7 @@
 
     function registerSignificantError(message, instructionReminder) {
       if (state.errorResetPending) return;
+      recordCorrection();
       state.errorResetPending = true;
       elements.startOverButton.classList.add("needs-restart");
       setFeedback(
@@ -2036,7 +2422,7 @@
         if (state.currentNumber === second) {
           state.secondNumberPasses += 1;
           if (state.secondNumberPasses === 1) {
-            if (state.mode === "guided") {
+            if (isGuidanceActive()) {
               setFeedback(
                 "That was " + second + " the first time. Keep turning LEFT ← all the way around, then stop on " + second + " when it reaches the pointer the second time.",
                 "success"
@@ -2085,6 +2471,7 @@
 
       const expectedDirection = getExpectedDirection();
       if (expectedDirection && direction !== expectedDirection) {
+        recordCorrection();
         state.interactionDirection = null;
         state.interactionMoved = false;
         setFeedback(
@@ -2196,7 +2583,7 @@
           state.phase = "second";
           state.secondLeftSteps = 0;
           state.secondNumberPasses = 0;
-          if (state.mode === "guided") {
+          if (isGuidanceActive()) {
             setFeedback(
               "First number entered! Turn LEFT ←. Pass " + second +
               " the first time it reaches the pointer, then stop on " + second +
@@ -2207,7 +2594,7 @@
           }
         } else {
           setFeedback(
-            state.mode === "guided"
+            isGuidanceActive()
               ? "The lock is clear. Keep turning RIGHT → and stop exactly on " + first + "."
               : "Keep working through the combination.",
             "info"
@@ -2225,7 +2612,7 @@
           state.phase = "third";
           state.thirdRightSteps = 0;
           state.sawThirdTarget = false;
-          if (state.mode === "guided") {
+          if (isGuidanceActive()) {
             setFeedback(
               "Second number entered! Now turn RIGHT → directly to " + third + ".",
               "success",
@@ -2237,7 +2624,7 @@
             "You passed the target number.",
             "After passing " + second + " once, stop on " + second + " the second time it reaches the pointer."
           );
-        } else if (state.mode === "guided") {
+        } else if (isGuidanceActive()) {
           setFeedback(
             state.secondNumberPasses === 0
               ? "Keep turning LEFT ←. Pass " + second + " the first time it reaches the pointer; do not stop there."
@@ -2249,7 +2636,7 @@
       } else if (state.phase === "third") {
         if (state.currentNumber === third && state.thirdRightSteps < TOTAL_NUMBERS) {
           state.phase = "ready";
-          if (state.mode === "guided") {
+          if (isGuidanceActive()) {
             setFeedback(
               "You entered the combination correctly. Pull the handle!",
               "success",
@@ -2261,7 +2648,7 @@
             "You passed the target number.",
             "Turn RIGHT → directly to " + third + " and stop there."
           );
-        } else if (state.mode === "guided") {
+        } else if (isGuidanceActive()) {
           setFeedback("Keep turning RIGHT → and stop exactly on " + third + ".", "info");
         }
       }
@@ -2300,12 +2687,19 @@
       elements.handleButton.classList.remove("pulled");
       elements.lockerFrame.classList.remove("open");
       elements.confettiLayer.replaceChildren();
+      elements.successTitle.textContent = "Locker Ready!";
+      elements.challengeResult.hidden = true;
+      elements.challengeResult.replaceChildren();
+      elements.practiceAgainButton.textContent = "Practice Again";
+      elements.tryIndependentButton.textContent = "Try Independent Mode";
+      elements.tryIndependentButton.hidden = false;
       setDialVisual(0, true);
       updateDialReadout();
+      if (isChallengeMode()) startChallengeTimer();
       updateInterface();
       setFeedback(
         options.feedbackMessage ||
-        (state.mode === "guided"
+        (isGuidanceActive()
           ? "Drag the dial, use the turn buttons, or use your keyboard arrow keys."
           : "The combination is shown above. Complete the full opening sequence on your own."),
         "info",
@@ -2314,15 +2708,162 @@
     }
 
     function setMode(mode) {
-      if (mode !== "guided" && mode !== "independent") return;
+      if (!["guided", "independent", "challenge"].includes(mode)) return;
+      const leavingChallenge = isChallengeMode() && mode !== "challenge";
+      window.clearInterval(challengeTimerInterval);
       state.mode = mode;
+      if (mode === "challenge") {
+        resetChallengeProgress();
+        LOCKER_CONFIG.combination = [...DEFAULT_COMBINATION];
+        updateConfigText();
+      } else if (leavingChallenge) {
+        resetChallengeProgress();
+        LOCKER_CONFIG.combination = [...DEFAULT_COMBINATION];
+        updateConfigText();
+      }
       resetAttempt({
         preserveMode: true,
         feedbackMessage: mode === "guided"
           ? "Guided Practice started. Turn RIGHT → three full times."
-          : "Independent Practice started. Use the combination above and remember the direction pattern.",
+          : mode === "independent"
+            ? "Independent Practice started. Use the combination above and remember the direction pattern."
+            : "Locker Ready Challenge started! Round 1 is guided training. Complete the opening with as few corrections as possible.",
         announce: true
       });
+    }
+
+    function showChallengeResult(stars, elapsed) {
+      const challenge = state.challenge;
+      const starsLabel = starsText(stars);
+      elements.challengeResult.hidden = false;
+      elements.challengeResult.replaceChildren();
+
+      const starsLine = document.createElement("div");
+      starsLine.textContent = starsLabel + " • " + stars + " of 3 accuracy stars";
+      elements.challengeResult.appendChild(starsLine);
+
+      if (challenge.bonus) {
+        const timeLine = document.createElement("div");
+        timeLine.textContent =
+          "Time: " + formatElapsed(elapsed) +
+          " • Streak: " + challenge.streak +
+          " • Best: " + formatElapsed(challenge.bestTime);
+        elements.challengeResult.appendChild(timeLine);
+        return;
+      }
+
+      if (challenge.round === 2) {
+        const teacherLine = document.createElement("span");
+        teacherLine.className = "show-teacher";
+        teacherLine.textContent = "Show your teacher: I’m Locker Ready!";
+        elements.challengeResult.appendChild(teacherLine);
+      }
+    }
+
+    function completeChallengeOpen() {
+      const challenge = state.challenge;
+      const elapsed = stopChallengeTimer() || 0;
+      const stars = starsForCorrections(challenge.corrections);
+      challenge.successfulOpens += 1;
+
+      if (challenge.bonus) {
+        challenge.streak += 1;
+        challenge.bestTime =
+          challenge.bestTime === null ? elapsed : Math.min(challenge.bestTime, elapsed);
+        elements.successTitle.textContent = "Bonus Locker Opened!";
+        elements.successMessage.textContent =
+          "You opened random combination " + LOCKER_CONFIG.combination.join("–") + ".";
+        elements.practiceAgainButton.textContent = "Next Random Locker";
+        elements.tryIndependentButton.textContent = "Exit Challenge";
+        showChallengeResult(stars, elapsed);
+        updateChallengeInterface();
+        return;
+      }
+
+      challenge.roundStars[challenge.round] = stars;
+      const roundTitles = ["Training Complete!", "Independent Complete!", "Locker Mastered!"];
+      elements.successTitle.textContent = roundTitles[challenge.round];
+      elements.successMessage.textContent =
+        challenge.round === 2
+          ? "You completed Guided Practice, Independent Practice, and a Random Code Challenge."
+          : "Round " + (challenge.round + 1) + " complete with " + stars +
+            " accuracy star" + (stars === 1 ? "" : "s") + ".";
+      elements.tryIndependentButton.hidden = true;
+
+      if (challenge.round < 2) {
+        elements.practiceAgainButton.textContent =
+          challenge.round === 0 ? "Start Independent Round" : "Start Random Code Round";
+      } else {
+        challenge.mastered = true;
+        challenge.timerUnlocked = challenge.roundStars.includes(3);
+        elements.practiceAgainButton.textContent =
+          challenge.timerUnlocked ? "Unlock Bonus Challenge" : "Replay for 3 Stars";
+        elements.tryIndependentButton.hidden = false;
+        elements.tryIndependentButton.textContent = "Return to Practice";
+      }
+
+      showChallengeResult(stars, elapsed);
+      updateChallengeInterface();
+    }
+
+    function advanceChallenge() {
+      const challenge = state.challenge;
+
+      if (challenge.bonus) {
+        challenge.corrections = 0;
+        LOCKER_CONFIG.combination = createRandomCombination();
+        updateConfigText();
+        resetAttempt({
+          preserveMode: true,
+          feedbackMessage: "New bonus code: " + LOCKER_CONFIG.combination.join("–") +
+            ". The timer starts now—accuracy still matters.",
+          announce: true
+        });
+        elements.dial.focus();
+        return;
+      }
+
+      if (challenge.round < 2) {
+        challenge.round += 1;
+        challenge.corrections = 0;
+        if (challenge.round === 2) {
+          LOCKER_CONFIG.combination = createRandomCombination();
+          updateConfigText();
+        }
+        resetAttempt({
+          preserveMode: true,
+          feedbackMessage: challenge.round === 1
+            ? "Round 2: open the same locker independently. The step highlights are now off."
+            : "Round 3: open this new random combination independently to earn your Locker Ready badge.",
+          announce: true
+        });
+        elements.dial.focus();
+        return;
+      }
+
+      if (!challenge.timerUnlocked) {
+        resetChallengeProgress();
+        LOCKER_CONFIG.combination = [...DEFAULT_COMBINATION];
+        updateConfigText();
+        resetAttempt({
+          preserveMode: true,
+          feedbackMessage: "Replay started. Earn three stars in any round by opening the locker without corrections to unlock the timed bonus.",
+          announce: true
+        });
+        elements.dial.focus();
+        return;
+      }
+
+      challenge.bonus = true;
+      challenge.corrections = 0;
+      LOCKER_CONFIG.combination = createRandomCombination();
+      updateConfigText();
+      resetAttempt({
+        preserveMode: true,
+        feedbackMessage: "Bonus Challenge unlocked! Open the random locker, build a streak, and beat your best time.",
+        announce: true
+      });
+      elements.dial.focus();
     }
 
     function pullHandle() {
@@ -2334,6 +2875,7 @@
       }, 360);
 
       if (state.phase !== "ready") {
+        recordCorrection();
         const message =
           "The combination is not complete yet. Finish all three numbers before pulling the handle.";
         setFeedback(message, "caution", true);
@@ -2343,7 +2885,18 @@
       state.phase = "opened";
       state.opened = true;
       elements.lockerFrame.classList.add("open");
-      setFeedback("Locker opened! You are locker ready!", "success", true);
+      if (isChallengeMode()) {
+        completeChallengeOpen();
+        setFeedback(
+          state.challenge.mastered
+            ? "Locker Ready badge earned! Show your teacher your completed screen."
+            : "Challenge round complete!",
+          "success",
+          true
+        );
+      } else {
+        setFeedback("Locker opened! You are locker ready!", "success", true);
+      }
       updateInterface();
       createConfetti();
 
@@ -2582,6 +3135,7 @@
 
       elements.handleButton.addEventListener("click", pullHandle);
       elements.startOverButton.addEventListener("click", () => {
+        recordCorrection();
         resetAttempt({ preserveMode: true, announce: true });
         elements.dial.focus();
       });
@@ -2589,12 +3143,23 @@
       elements.defaultCodeButton.addEventListener("click", restoreDefaultCombination);
       elements.guidedModeButton.addEventListener("click", () => setMode("guided"));
       elements.independentModeButton.addEventListener("click", () => setMode("independent"));
+      elements.challengeModeButton.addEventListener("click", () => setMode("challenge"));
       elements.practiceAgainButton.addEventListener("click", () => {
+        if (isChallengeMode()) {
+          advanceChallenge();
+          return;
+        }
         resetAttempt({ preserveMode: true, announce: true });
         elements.dial.focus();
       });
       elements.tryIndependentButton.addEventListener("click", () => {
-        setMode("independent");
+        if (isChallengeMode()) {
+          LOCKER_CONFIG.combination = [...DEFAULT_COMBINATION];
+          updateConfigText();
+          setMode("guided");
+        } else {
+          setMode("independent");
+        }
         elements.dial.focus();
       });
 
