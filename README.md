@@ -9,6 +9,9 @@ An interactive, browser-based practice tool that teaches students the authentic 
 ## Features
 
 - Guided and independent practice modes
+- Optional three-round Locker Ready Challenge with accuracy stars
+- Session-only badge progress, random-code bonus runs, streaks, and best-time tracking
+- Visual locker rewards and a teacher-ready mastery screen
 - Default practice combination of `24–12–36`
 - Random combination generator
 - Authentic direction, rotation, and stopping-point validation
